@@ -1,696 +1,1523 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember &amp; Barre — Dance Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FFFFFF;
-    --blue:#DEEEF3;
-    --blue-deep:#C9E2EA;
-    --ink:#2B2B2E;
-    --muted:#6E6E76;
-    --rose:#D98A98;
-    --rose-deep:#C46E7E;
-    --card-shadow: 0 14px 40px rgba(43,37,46,0.08);
-    --line: rgba(43,37,46,0.10);
-    --footer-bg:#2C2A2E;
-    --footer-text:#F3ECE7;
-    --footer-muted:#B9AEB4;
-    --max: 1180px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Poppins', sans-serif;
-    font-weight:400;
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{ margin:0; font-family:'Poppins', sans-serif; font-weight:700; letter-spacing:-0.01em; color:var(--ink); }
-  .accent-serif{ font-family:'Playfair Display', serif; font-style:italic; font-weight:600; }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
-  .eyebrow{
-    font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
-    color:var(--rose-deep); margin-bottom:12px; display:block;
-  }
-  .accent-line{width:52px; height:2px; background:var(--rose); border-radius:2px; margin:0 0 18px;}
-  :focus-visible{outline:2px solid var(--rose-deep); outline-offset:3px;}
-
-  /* --- nav --- */
-  .nav{ position:fixed; top:0; left:0; right:0; z-index:100; padding:26px 0; transition: background .35s ease, padding .35s ease, box-shadow .35s ease; }
-  .nav.scrolled{ background:rgba(255,255,255,0.96); backdrop-filter:blur(10px); padding:14px 0; box-shadow:0 4px 24px rgba(43,37,46,0.06); }
-  .nav .wrap{display:flex; align-items:center; justify-content:space-between;}
-  .logo{ font-family:'Playfair Display', serif; font-style:italic; font-size:23px; font-weight:600; color:#fff; transition:color .35s ease; }
-  .nav.scrolled .logo{ color:var(--ink); }
-  .logo span{color:var(--rose);}
-  .nav-links{display:flex; gap:34px; align-items:center; font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;}
-  .nav-links a:not(.btn){color:#fff; transition:color .3s ease; opacity:0.92;}
-  .nav.scrolled .nav-links a:not(.btn){color:var(--ink);}
-  .nav-links a:not(.btn):hover{color:var(--rose);}
-  .btn{ display:inline-block; padding:12px 26px; border-radius:30px; font-weight:600; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; border:none; transition:transform .25s ease, box-shadow .25s ease; }
-  .btn-solid{background:var(--rose-deep); color:#fff; box-shadow:0 8px 20px rgba(196,110,126,0.3);}
-  .btn-solid:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(196,110,126,0.4);}
-  .btn-hero{ display:inline-block; padding:15px 34px; border-radius:30px; font-weight:600; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; border:1.5px solid #fff; color:#fff; background:transparent; transition:all .3s ease; }
-  .btn-hero:hover{background:#fff; color:var(--ink);}
-  .lang-toggle{ border:1px solid currentColor; border-radius:20px; padding:6px 14px !important; font-size:12px !important; text-transform:none !important; letter-spacing:0 !important; opacity:0.85;}
-  .lang-toggle:hover{opacity:1;}
-
-  .hamburger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; z-index:110; }
-  .hamburger span{ width:24px; height:2px; background:#fff; transition:all .3s ease; }
-  .nav.scrolled .hamburger span{background:var(--ink);}
-  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .hamburger.active span:nth-child(2){opacity:0;}
-  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-  @media (max-width:760px){
-    .hamburger{display:flex;}
-    .nav-links{
-      position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:flex-start;
-      background:#fff; padding:8px 32px 24px; gap:6px; box-shadow:0 12px 24px rgba(43,37,46,0.1);
-      max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .35s ease, padding .35s ease;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketzev — Dance Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --blue: #DEEEF3;
+      --blue-deep: #C9E2EA;
+      --ink: #2B2B2E;
+      --muted: #6E6E76;
+      --rose: #D98A98;
+      --rose-deep: #C46E7E;
+      --card-shadow: 0 14px 40px rgba(43, 37, 46, 0.08);
+      --line: rgba(43, 37, 46, 0.10);
+      --footer-bg: #2C2A2E;
+      --footer-text: #F3ECE7;
+      --footer-muted: #B9AEB4;
+      --max: 1180px;
     }
-    .nav-links.open{ max-height:400px; opacity:1; padding:16px 32px 28px; }
-    .nav-links a:not(.btn){ color:var(--ink) !important; padding:10px 0; width:100%; }
-    .nav-links .btn{ margin-top:8px; }
-  }
 
-  /* --- hero --- */
-  .hero{ position:relative; min-height:100vh; display:flex; align-items:flex-end; padding-bottom:100px; overflow:hidden; }
-  .hero-slide{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.4s ease; }
-  .hero-slide.active{opacity:1;}
-  .hero-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,25,32,0.15) 0%, rgba(30,25,32,0.35) 55%, rgba(30,25,32,0.6) 100%); z-index:1; }
-  .hero-content{position:relative; z-index:2;}
-  .hero h1{ font-size:clamp(38px, 6.5vw, 66px); line-height:1.12; color:#fff; font-weight:700; }
-  .hero h1 .line2{ display:block; font-weight:600; font-size:0.86em; opacity:0.96; }
-  .hero-sub{ color:#fff; opacity:0.9; font-size:14px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; margin:20px 0 30px; }
-  .hero-dots{ display:flex; gap:10px; margin-top:44px; }
-  .dot{ width:9px; height:9px; border-radius:50%; border:1.5px solid #fff; background:transparent; padding:0; cursor:pointer; transition:background .3s ease; }
-  .dot.active{background:#fff;}
+    * {
+      box-sizing: border-box;
+    }
 
-  /* --- sections --- */
-  section{padding:110px 0;}
-  .section-head{max-width:640px; margin-bottom:56px;}
-  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
-  .section-head h2{font-size:clamp(28px, 3.6vw, 40px);}
-  .panel{background:var(--blue);}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* --- intro / welcome --- */
-  .intro-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding-bottom:70px; border-bottom:1px solid var(--line); margin-bottom:70px; }
-  .intro-title h2{ font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:clamp(28px,3.4vw,40px); line-height:1.3; }
-  .intro-copy p{ color:var(--muted); font-size:16px; }
-  @media (max-width:800px){ .intro-grid{grid-template-columns:1fr; text-align:center; gap:26px;} .intro-title .accent-line{margin-left:auto; margin-right:auto;} }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
-  .about-grid img{border-radius:14px; width:100%; height:460px; object-fit:cover; box-shadow:var(--card-shadow);}
-  .about-copy p{color:var(--muted); font-size:16px; margin:0 0 18px;}
-  @media (max-width:860px){ .about-grid{grid-template-columns:1fr; gap:36px;} .about-grid img{height:320px;} .about-grid .about-copy{order:2;} }
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
 
-  /* --- highlights (3-card, blue) --- */
-  .highlight-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
-  @media (max-width:860px){ .highlight-grid{grid-template-columns:1fr;} }
-  .highlight-card{ background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--card-shadow); }
-  .highlight-card img{ width:100%; height:210px; object-fit:cover; }
-  .highlight-card .body{ padding:24px 24px 30px; }
-  .highlight-card h3{ font-size:19px; margin-bottom:10px; }
-  .highlight-card p{ color:var(--muted); font-size:14.5px; margin:0; }
+    .accent-serif {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+    }
 
-  /* --- classes grid --- */
-  .classes-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
-  @media (max-width:900px){ .classes-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:600px){ .classes-grid{grid-template-columns:1fr;} }
-  .class-card{ background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--card-shadow); display:flex; flex-direction:column; }
-  .class-card .media{height:210px; overflow:hidden;}
-  .class-card .media img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease;}
-  .class-card:hover .media img{transform:scale(1.06);}
-  .class-card .tick{height:2px; background:var(--rose); width:0; transition:width .5s ease;}
-  .class-card:hover .tick, .class-card:focus-within .tick{width:100%;}
-  .class-card .body{padding:24px 22px 26px;}
-  .class-card h3{font-size:20px; margin-bottom:9px;}
-  .class-card .desc{color:var(--muted); font-size:14.5px; margin-bottom:16px;}
-  .class-card .facts{display:flex; gap:10px; flex-wrap:wrap; font-size:12px; font-weight:600; letter-spacing:0.03em; color:var(--rose-deep);}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  .class-card.text-only{ justify-content:center; background:linear-gradient(160deg, rgba(217,138,152,0.10), rgba(222,238,243,0.5)); padding:34px 26px; }
-  .class-card.text-only h3{font-size:21px;}
-  .class-card.text-only .desc{color:var(--ink); opacity:0.75; font-size:15px;}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in-view{opacity:1; transform:none;}
-  @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1; transform:none; transition:none;}
-    .class-card .media img{transition:none;}
-    .hero-slide{transition:none;}
-    html{scroll-behavior:auto;}
-  }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-  /* --- reviews --- */
-  .quotes{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
-  @media (max-width:760px){ .quotes{grid-template-columns:1fr;} }
-  .quote{ background:#fff; padding:32px; border-radius:14px; box-shadow:var(--card-shadow); }
-  .quote p{font-family:'Playfair Display', serif; font-style:italic; font-size:19px; color:var(--ink); margin:0 0 16px;}
-  .quote cite{font-style:normal; font-size:13px; color:var(--muted); font-weight:600;}
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 12px;
+      display: block;
+    }
 
-  /* --- contact --- */
-  .contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px;}
-  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:44px;} }
-  .contact-info p{color:var(--muted); font-size:16px; margin-bottom:28px; max-width:38ch;}
-  .info-line{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line); font-size:14px;}
-  .info-line strong{min-width:90px; color:var(--rose-deep); font-weight:700; letter-spacing:0.03em; text-transform:uppercase; font-size:11px; padding-top:2px;}
-  .info-line span{color:var(--ink);}
+    .accent-line {
+      width: 52px;
+      height: 2px;
+      background: var(--rose);
+      border-radius: 2px;
+      margin: 0 0 18px;
+    }
 
-  form{background:#fff; border-radius:16px; padding:36px; box-shadow:var(--card-shadow);}
-  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-  @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
-  .field{margin-bottom:20px;}
-  .field label{display:block; font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
-  .field input, .field select, .field textarea{
-    width:100%; background:#FBF9F7; border:1px solid var(--line); color:var(--ink);
-    padding:12px 14px; font-family:'Poppins', sans-serif; font-size:14.5px; border-radius:10px; transition:border-color .2s ease;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--rose); outline:none;}
-  .field textarea{resize:vertical; min-height:90px;}
-  .form-note{font-size:13px; color:var(--muted); margin-top:16px;}
-  .form-note a{color:var(--rose-deep); border-bottom:1px solid rgba(196,110,126,0.4);}
-  .submit-row{display:flex; align-items:center; gap:18px; margin-top:6px;}
-  .form-msg{font-size:14px; padding:16px 18px; border-radius:10px; display:none;}
-  .form-msg.show{display:block;}
-  .form-msg.ok{background:rgba(217,138,152,0.12); border:1px solid var(--rose); color:var(--rose-deep);}
-  .form-msg.err{background:rgba(196,80,80,0.08); border:1px solid #d18686; color:#a8515a;}
-  button[type="submit"]{border:none; cursor:pointer; font-family:'Poppins', sans-serif;}
-  button[type="submit"]:disabled{opacity:0.6; cursor:progress;}
+    :focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 3px;
+    }
 
-  /* --- footer --- */
-  footer{ background:var(--footer-bg); color:var(--footer-text); padding:56px 0 40px; }
-  .barre{position:relative; height:14px;}
-  .barre::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rose);transform:translateY(-50%);}
-  .barre::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to right, var(--rose) 0 2px, transparent 2px 44px);opacity:.6;}
-  .footer-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; flex-wrap:wrap; gap:20px;}
-  footer .logo{color:var(--footer-text);}
-  .footer-links{display:flex; gap:26px; font-size:13px; color:var(--footer-muted);}
-  .footer-links a:hover{color:var(--rose);}
-  .footer-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:34px; font-size:13px; color:var(--footer-muted); flex-wrap:wrap; gap:12px;}
-  .admin-toggle{background:none; border:none; color:var(--footer-muted); font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; opacity:0.7; font-family:'Poppins',sans-serif;}
-  .admin-toggle:hover{opacity:1;}
+    /* --- nav --- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 26px 0;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
+    }
 
-  /* --- admin modal (demo only) --- */
-  .modal-overlay{ position:fixed; inset:0; background:rgba(43,37,46,0.55); display:none; align-items:center; justify-content:center; z-index:200; padding:24px; }
-  .modal-overlay.show{display:flex;}
-  .modal{ background:#fff; border-radius:16px; max-width:720px; width:100%; max-height:80vh; overflow:auto; padding:32px; box-shadow:0 30px 60px rgba(0,0,0,0.25); }
-  .modal h3{font-size:22px; margin-bottom:8px;}
-  .modal .sub{color:var(--muted); font-size:13px; margin-bottom:24px;}
-  .modal table{width:100%; border-collapse:collapse; font-size:13px;}
-  .modal th, .modal td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
-  .modal th{color:var(--rose-deep); font-size:11px; text-transform:uppercase; letter-spacing:0.05em;}
-  .modal-actions{display:flex; justify-content:space-between; margin-top:24px; gap:12px; flex-wrap:wrap;}
-  .modal-close{cursor:pointer; background:#F3ECE7; border:none; color:var(--ink); padding:10px 18px; border-radius:30px; font-family:'Poppins',sans-serif; font-size:13px;}
-  .modal-clear{cursor:pointer; background:none; border:1px solid #d18686; color:#a8515a; padding:10px 18px; border-radius:30px; font-family:'Poppins',sans-serif; font-size:13px;}
-</style>
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 14px 0;
+      box-shadow: 0 4px 24px rgba(43, 37, 46, 0.06);
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 23px;
+      font-weight: 600;
+      color: #fff;
+      transition: color .35s ease;
+    }
+
+    .nav.scrolled .logo {
+      color: var(--ink);
+    }
+
+    .logo span {
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:not(.btn) {
+      color: #fff;
+      transition: color .3s ease;
+      opacity: 0.92;
+    }
+
+    .nav.scrolled .nav-links a:not(.btn) {
+      color: var(--ink);
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--rose);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .btn-solid {
+      background: var(--rose-deep);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(196, 110, 126, 0.3);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(196, 110, 126, 0.4);
+    }
+
+    .btn-hero {
+      display: inline-block;
+      padding: 15px 34px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid #fff;
+      color: #fff;
+      background: transparent;
+      transition: all .3s ease;
+    }
+
+    .btn-hero:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .lang-toggle {
+      border: 1px solid currentColor;
+      border-radius: 20px;
+      padding: 6px 14px !important;
+      font-size: 12px !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      opacity: 0.85;
+    }
+
+    .lang-toggle:hover {
+      opacity: 1;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 110;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all .3s ease;
+    }
+
+    .nav.scrolled .hamburger span {
+      background: var(--ink);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width:760px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        background: #fff;
+        padding: 8px 32px 24px;
+        gap: 6px;
+        box-shadow: 0 12px 24px rgba(43, 37, 46, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height .35s ease, opacity .35s ease, padding .35s ease;
+      }
+
+      .nav-links.open {
+        max-height: 400px;
+        opacity: 1;
+        padding: 16px 32px 28px;
+      }
+
+      .nav-links a:not(.btn) {
+        color: var(--ink) !important;
+        padding: 10px 0;
+        width: 100%;
+      }
+
+      .nav-links .btn {
+        margin-top: 8px;
+      }
+    }
+
+    /* --- hero --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 100px;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30, 25, 32, 0.15) 0%, rgba(30, 25, 32, 0.35) 55%, rgba(30, 25, 32, 0.6) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6.5vw, 66px);
+      line-height: 1.12;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero h1 .line2 {
+      display: block;
+      font-weight: 600;
+      font-size: 0.86em;
+      opacity: 0.96;
+    }
+
+    .hero-sub {
+      color: #fff;
+      opacity: 0.9;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 20px 0 30px;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 10px;
+      margin-top: 44px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: background .3s ease;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+
+    /* --- sections --- */
+    section {
+      padding: 110px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+    }
+
+    .panel {
+      background: var(--blue);
+    }
+
+    /* --- intro / welcome --- */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding-bottom: 70px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 70px;
+    }
+
+    .intro-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.3;
+    }
+
+    .intro-copy p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    @media (max-width:800px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 26px;
+      }
+
+      .intro-title .accent-line {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      border-radius: 14px;
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      box-shadow: var(--card-shadow);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 18px;
+    }
+
+    @media (max-width:860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-grid img {
+        height: 320px;
+      }
+
+      .about-grid .about-copy {
+        order: 2;
+      }
+    }
+
+    /* --- highlights (3-card, blue) --- */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    @media (max-width:860px) {
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .highlight-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .highlight-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .highlight-card .body {
+      padding: 24px 24px 30px;
+    }
+
+    .highlight-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    /* --- classes grid --- */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width:900px) {
+      .classes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:600px) {
+      .classes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .class-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .class-card .media {
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .class-card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .class-card:hover .media img {
+      transform: scale(1.06);
+    }
+
+    .class-card .tick {
+      height: 2px;
+      background: var(--rose);
+      width: 0;
+      transition: width .5s ease;
+    }
+
+    .class-card:hover .tick,
+    .class-card:focus-within .tick {
+      width: 100%;
+    }
+
+    .class-card .body {
+      padding: 24px 22px 26px;
+    }
+
+    .class-card h3 {
+      font-size: 20px;
+      margin-bottom: 9px;
+    }
+
+    .class-card .desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .class-card .facts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--rose-deep);
+    }
+
+    .class-card.text-only {
+      justify-content: center;
+      background: linear-gradient(160deg, rgba(217, 138, 152, 0.10), rgba(222, 238, 243, 0.5));
+      padding: 34px 26px;
+    }
+
+    .class-card.text-only h3 {
+      font-size: 21px;
+    }
+
+    .class-card.text-only .desc {
+      color: var(--ink);
+      opacity: 0.75;
+      font-size: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .class-card .media img {
+        transition: none;
+      }
+
+      .hero-slide {
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* --- reviews --- */
+    .quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width:760px) {
+      .quotes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote {
+      background: #fff;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .quote cite {
+      font-style: normal;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* --- contact --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 60px;
+    }
+
+    @media (max-width:900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 28px;
+      max-width: 38ch;
+    }
+
+    .info-line {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .info-line strong {
+      min-width: 90px;
+      color: var(--rose-deep);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding-top: 2px;
+    }
+
+    .info-line span {
+      color: var(--ink);
+    }
+
+    form {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width:520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #FBF9F7;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 12px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14.5px;
+      border-radius: 10px;
+      transition: border-color .2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--rose);
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .form-note a {
+      color: var(--rose-deep);
+      border-bottom: 1px solid rgba(196, 110, 126, 0.4);
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .form-msg {
+      font-size: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .form-msg.show {
+      display: block;
+    }
+
+    .form-msg.ok {
+      background: rgba(217, 138, 152, 0.12);
+      border: 1px solid var(--rose);
+      color: var(--rose-deep);
+    }
+
+    .form-msg.err {
+      background: rgba(196, 80, 80, 0.08);
+      border: 1px solid #d18686;
+      color: #a8515a;
+    }
+
+    button[type="submit"] {
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+
+    /* --- footer --- */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 56px 0 40px;
+    }
+
+    .barre {
+      position: relative;
+      height: 14px;
+    }
+
+    .barre::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--rose);
+      transform: translateY(-50%);
+    }
+
+    .barre::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(to right, var(--rose) 0 2px, transparent 2px 44px);
+      opacity: .6;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer .logo {
+      color: var(--footer-text);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 26px;
+      font-size: 13px;
+      color: var(--footer-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 34px;
+      font-size: 13px;
+      color: var(--footer-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-toggle {
+      background: none;
+      border: none;
+      color: var(--footer-muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0.7;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-toggle:hover {
+      opacity: 1;
+    }
+
+    /* --- admin modal (demo only) --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 37, 46, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 24px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 80vh;
+      overflow: auto;
+      padding: 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .modal .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .modal table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .modal th,
+    .modal td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .modal th {
+      color: var(--rose-deep);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      background: #F3ECE7;
+      border: none;
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+    }
+
+    .modal-clear {
+      cursor: pointer;
+      background: none;
+      border: 1px solid #d18686;
+      color: #a8515a;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+    }
+  </style>
 </head>
+
 <body>
 
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo"><span>Ember</span> &amp; Barre</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a href="#classes">Classes</a>
-      <a href="#about">About</a>
-      <a href="#reviews">Reviews</a>
-      <a href="../index.html" class="lang-toggle">עברית</a>
-      <a href="#visit" class="btn btn-solid">Book a Trial Class</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/8935233/pexels-photo-8935233.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-overlay"></div>
-  <div class="wrap hero-content">
-    <h1>Dance Classes<span class="line2">That Will Make You Advance</span></h1>
-    <p class="hero-sub">Children &amp; Adult Classes</p>
-    <a href="#visit" class="btn-hero">Book Now!</a>
-    <div class="hero-dots">
-      <button class="dot active" data-i="0" aria-label="Slide 1"></button>
-      <button class="dot" data-i="1" aria-label="Slide 2"></button>
-      <button class="dot" data-i="2" aria-label="Slide 3"></button>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="wrap">
-    <div class="intro-grid">
-      <div class="intro-title reveal">
-        <span class="eyebrow">The Studio</span>
-        <h2 class="accent-serif">Welcome to<br>Ember &amp; Barre</h2>
-      </div>
-      <div class="intro-copy reveal">
-        <p>A dance studio in the heart of the city, offering technique-first classes and an all-round dance education for children and adults — from a first plié to a first showcase.</p>
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="logo"><span>Ketzev Studio</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#classes">Classes</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="../index.html" class="lang-toggle">עברית</a>
+        <a href="#visit" class="btn btn-solid">Book a Trial Class</a>
       </div>
     </div>
+  </nav>
 
-    <div class="about-grid">
-      <img class="reveal" src="https://images.pexels.com/photos/8935618/pexels-photo-8935618.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="A ballet dancer inside the Ember and Barre dance studio">
-      <div class="about-copy reveal">
-        <span class="eyebrow">Imagine and Create</span>
-        <h2 style="font-size:clamp(24px,2.8vw,32px); margin-bottom:18px;">A room built for beginners and dancers alike.</h2>
-        <p>We start every class the same way: hands on the barre, feet finding first position, breath before movement. What happens after that depends entirely on the room — six-year-olds chasing their first pirouette, teenagers building a set for the winter showcase, adults arriving straight from work for an hour that belongs only to them.</p>
-        <p>The floor is sprung, the mirrors are honest, and the music is loud enough to move you and quiet enough to hear correction.</p>
+  <header class="hero" id="top">
+    <div class="hero-slide active"
+      style="background-image:url('https://images.pexels.com/photos/8935233/pexels-photo-8935233.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-slide"
+      style="background-image:url('https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-slide"
+      style="background-image:url('https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <h1>Dance Classes<span class="line2">That Will Make You Advance</span></h1>
+      <p class="hero-sub">Children &amp; Adult Classes</p>
+      <a href="#visit" class="btn-hero">Book Now!</a>
+      <div class="hero-dots">
+        <button class="dot active" data-i="0" aria-label="Slide 1"></button>
+        <button class="dot" data-i="1" aria-label="Slide 2"></button>
+        <button class="dot" data-i="2" aria-label="Slide 3"></button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="panel">
-  <div class="wrap">
-    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
-      <span class="eyebrow">Why Dance With Us</span>
-      <h2>What Makes Class Here Different</h2>
-    </div>
-    <div class="highlight-grid">
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dancer practicing technique at the barre">
-        <div class="body">
-          <h3>Real Technique From Day One</h3>
-          <p>Every class opens at the barre. Proper technique isn't an afterthought here — it's where we start, for six-year-olds and adults alike.</p>
+  <section id="about">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-title reveal">
+          <span class="eyebrow">The Studio</span>
+          <h2 class="accent-serif">Welcome to<br>Ketzev Studio</h2>
         </div>
-      </div>
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dancers sitting together between classes">
-        <div class="body">
-          <h3>One Studio, Every Age</h3>
-          <p>From creative movement at three to adult beginners at forty-three — everyone trains under the same roof and the same care.</p>
-        </div>
-      </div>
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Children dancing together, building confidence">
-        <div class="body">
-          <h3>Real Stages, Real Confidence</h3>
-          <p>Two showcases a year turn practice into performance — the moment every dancer remembers long after the season ends.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="classes">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Classes</span>
-      <h2>Six Ways Onto the Floor</h2>
-    </div>
-    <div class="classes-grid">
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ballet dancer practicing at the barre in front of a studio mirror"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>Classical Ballet</h3>
-          <p class="desc">The foundation. Barre work, positions, and port de bras — technique built one plié at a time.</p>
-          <div class="facts"><span>Ages 6+</span><span>·</span><span>Beginner–Advanced</span></div>
+        <div class="intro-copy reveal">
+          <p>A dance studio in the heart of the city, offering technique-first classes and an all-round dance education
+            for children and adults — from a first plié to a first showcase.</p>
         </div>
       </div>
 
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/8853876/pexels-photo-8853876.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Contemporary dancer moving through the studio, reflected in the mirror"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>Contemporary</h3>
-          <p class="desc">Where technique meets feeling. Floor work, release, and phrases built for expression.</p>
-          <div class="facts"><span>Ages 10+</span><span>·</span><span>Intermediate+</span></div>
+      <div class="about-grid">
+        <img class="reveal"
+          src="https://images.pexels.com/photos/8935618/pexels-photo-8935618.jpeg?auto=compress&cs=tinysrgb&w=1000"
+          alt="A ballet dancer inside the Ketzev dance studio">
+        <div class="about-copy reveal">
+          <span class="eyebrow">Imagine and Create</span>
+          <h2 style="font-size:clamp(24px,2.8vw,32px); margin-bottom:18px;">A room built for beginners and dancers
+            alike.</h2>
+          <p>We start every class the same way: hands on the barre, feet finding first position, breath before movement.
+            What happens after that depends entirely on the room — six-year-olds chasing their first pirouette,
+            teenagers building a set for the winter showcase, adults arriving straight from work for an hour that
+            belongs only to them.</p>
+          <p>The floor is sprung, the mirrors are honest, and the music is loud enough to move you and quiet enough to
+            hear correction.</p>
         </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/2820896/pexels-photo-2820896.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hip-hop dancer performing an energetic street dance move"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>Hip-Hop &amp; Street</h3>
-          <p class="desc">Groove, isolations, freestyle. High-energy choreography set to music you actually listen to.</p>
-          <div class="facts"><span>Ages 8+</span><span>·</span><span>All levels</span></div>
-        </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/18812920/pexels-photo-18812920.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Couple dancing an elegant ballroom pose"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>Latin &amp; Ballroom</h3>
-          <p class="desc">Salsa, cha-cha, rumba — partner work for the pure joy of moving with someone else.</p>
-          <div class="facts"><span>Adults</span><span>·</span><span>No partner needed</span></div>
-        </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Young children dancing together in a bright, playful studio class"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>Kids Creative Movement</h3>
-          <p class="desc">Rhythm, imagination, and coordination for little ones — dance as play, not performance.</p>
-          <div class="facts"><span>Ages 3–5</span><span>·</span><span>First class welcome</span></div>
-        </div>
-      </div>
-
-      <div class="class-card text-only reveal">
-        <h3>New to dance?</h3>
-        <p class="desc">Never taken a class in your life? Start here. No mirror-anxiety, no experience required — just good music and a patient teacher.</p>
-        <div class="facts"><span>Adults</span><span>·</span><span>Zero experience needed</span></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="reviews" class="panel">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Reviews</span>
-      <h2>From the Floor, Not the Brochure</h2>
-    </div>
-    <div class="quotes">
-      <div class="quote reveal">
-        <p>"I signed up for one contemporary class to try it. Two years later I still can't leave."</p>
-        <cite>— Noa, contemporary student</cite>
-      </div>
-      <div class="quote reveal">
-        <p>"My daughter has more confidence walking into that studio than she does walking into school. That says everything."</p>
-        <cite>— Dana, parent</cite>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="visit">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <span class="eyebrow">Visit Us</span>
-        <h2 style="font-size:clamp(26px,3.2vw,36px); margin-bottom:20px;">Come Find Your Class</h2>
-        <p>Leave your details and we'll be in touch to book your trial class — no commitment, just come see the room and feel the floor.</p>
-        <div class="info-line"><strong>Address</strong><span>[Add your studio address]</span></div>
-        <div class="info-line"><strong>Phone</strong><span>[Add your phone number]</span></div>
-        <div class="info-line"><strong>Hours</strong><span>Mon–Thu 4:00–21:00 · Fri 10:00–13:00</span></div>
-        <div class="info-line"><strong>Email</strong><span>[Add your studio email]</span></div>
+  <section class="panel">
+    <div class="wrap">
+      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+        <span class="eyebrow">Why Dance With Us</span>
+        <h2>What Makes Class Here Different</h2>
       </div>
-
-      <form id="inquiry-form" class="reveal">
-        <div class="form-row">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input type="text" id="name" name="name" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required autocomplete="email">
+      <div class="highlight-grid">
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="Dancer practicing technique at the barre">
+          <div class="body">
+            <h3>Real Technique From Day One</h3>
+            <p>Every class opens at the barre. Proper technique isn't an afterthought here — it's where we start, for
+              six-year-olds and adults alike.</p>
           </div>
         </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="Dancers sitting together between classes">
+          <div class="body">
+            <h3>One Studio, Every Age</h3>
+            <p>From creative movement at three to adult beginners at forty-three — everyone trains under the same roof
+              and the same care.</p>
+          </div>
+        </div>
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="Children dancing together, building confidence">
+          <div class="body">
+            <h3>Real Stages, Real Confidence</h3>
+            <p>Two showcases a year turn practice into performance — the moment every dancer remembers long after the
+              season ends.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Classes</span>
+        <h2>Six Ways Onto the Floor</h2>
+      </div>
+      <div class="classes-grid">
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Ballet dancer practicing at the barre in front of a studio mirror"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>Classical Ballet</h3>
+            <p class="desc">The foundation. Barre work, positions, and port de bras — technique built one plié at a
+              time.</p>
+            <div class="facts"><span>Ages 6+</span><span>·</span><span>Beginner–Advanced</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/8853876/pexels-photo-8853876.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Contemporary dancer moving through the studio, reflected in the mirror"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>Contemporary</h3>
+            <p class="desc">Where technique meets feeling. Floor work, release, and phrases built for expression.</p>
+            <div class="facts"><span>Ages 10+</span><span>·</span><span>Intermediate+</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/2820896/pexels-photo-2820896.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Hip-hop dancer performing an energetic street dance move"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>Hip-Hop &amp; Street</h3>
+            <p class="desc">Groove, isolations, freestyle. High-energy choreography set to music you actually listen to.
+            </p>
+            <div class="facts"><span>Ages 8+</span><span>·</span><span>All levels</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/18812920/pexels-photo-18812920.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Couple dancing an elegant ballroom pose"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>Latin &amp; Ballroom</h3>
+            <p class="desc">Salsa, cha-cha, rumba — partner work for the pure joy of moving with someone else.</p>
+            <div class="facts"><span>Adults</span><span>·</span><span>No partner needed</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Young children dancing together in a bright, playful studio class"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>Kids Creative Movement</h3>
+            <p class="desc">Rhythm, imagination, and coordination for little ones — dance as play, not performance.</p>
+            <div class="facts"><span>Ages 3–5</span><span>·</span><span>First class welcome</span></div>
+          </div>
+        </div>
+
+        <div class="class-card text-only reveal">
+          <h3>New to dance?</h3>
+          <p class="desc">Never taken a class in your life? Start here. No mirror-anxiety, no experience required — just
+            good music and a patient teacher.</p>
+          <div class="facts"><span>Adults</span><span>·</span><span>Zero experience needed</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="panel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reviews</span>
+        <h2>From the Floor, Not the Brochure</h2>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal">
+          <p>"I signed up for one contemporary class to try it. Two years later I still can't leave."</p>
+          <cite>— Noa, contemporary student</cite>
+        </div>
+        <div class="quote reveal">
+          <p>"My daughter has more confidence walking into that studio than she does walking into school. That says
+            everything."</p>
+          <cite>— Dana, parent</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Visit Us</span>
+          <h2 style="font-size:clamp(26px,3.2vw,36px); margin-bottom:20px;">Come Find Your Class</h2>
+          <p>Leave your details and we'll be in touch to book your trial class — no commitment, just come see the room
+            and feel the floor.</p>
+          <div class="info-line"><strong>Address</strong><span>[Add your studio address]</span></div>
+          <div class="info-line"><strong>Phone</strong><span>[Add your phone number]</span></div>
+          <div class="info-line"><strong>Hours</strong><span>Mon–Thu 4:00–21:00 · Fri 10:00–13:00</span></div>
+          <div class="info-line"><strong>Email</strong><span>[Add your studio email]</span></div>
+        </div>
+
+        <form id="inquiry-form" class="reveal">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="classInterest">Class you're interested in</label>
+              <select id="classInterest" name="classInterest">
+                <option>Classical Ballet</option>
+                <option>Contemporary</option>
+                <option>Hip-Hop &amp; Street</option>
+                <option>Latin &amp; Ballroom</option>
+                <option>Kids Creative Movement</option>
+                <option>Adult Beginners</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
           </div>
           <div class="field">
-            <label for="classInterest">Class you're interested in</label>
-            <select id="classInterest" name="classInterest">
-              <option>Classical Ballet</option>
-              <option>Contemporary</option>
-              <option>Hip-Hop &amp; Street</option>
-              <option>Latin &amp; Ballroom</option>
-              <option>Kids Creative Movement</option>
-              <option>Adult Beginners</option>
-              <option>Not sure yet</option>
+            <label for="preferredTime">Preferred class time</label>
+            <select id="preferredTime" name="preferredTime">
+              <option>Mornings</option>
+              <option>Afternoons</option>
+              <option>Evenings</option>
+              <option>Weekends</option>
+              <option>Flexible</option>
             </select>
           </div>
-        </div>
-        <div class="field">
-          <label for="preferredTime">Preferred class time</label>
-          <select id="preferredTime" name="preferredTime">
-            <option>Mornings</option>
-            <option>Afternoons</option>
-            <option>Evenings</option>
-            <option>Weekends</option>
-            <option>Flexible</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">Anything we should know?</label>
-          <textarea id="message" name="message" placeholder="Prior experience, scheduling constraints, questions..."></textarea>
-        </div>
+          <div class="field">
+            <label for="message">Anything we should know?</label>
+            <textarea id="message" name="message"
+              placeholder="Prior experience, scheduling constraints, questions..."></textarea>
+          </div>
 
-        <!-- Honeypot: real visitors never see or fill this. Bots that auto-fill every field do. -->
-        <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-          <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
+          <!-- Honeypot: real visitors never see or fill this. Bots that auto-fill every field do. -->
+          <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
-        <div class="submit-row">
-          <button type="submit" id="submit-btn" class="btn btn-solid">Reserve My Trial Class</button>
-        </div>
-        <div id="form-msg" class="form-msg"></div>
-        <p class="form-note">Prefer email? Write to us directly at <a href="mailto:studio@example.com">[studio email]</a>.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="barre"></div>
-    <div class="footer-top" style="margin-top:34px;">
-      <a href="#top" class="logo"><span>Ember</span> &amp; Barre</a>
-      <div class="footer-links">
-        <a href="#">Instagram</a>
-        <a href="#">Facebook</a>
-        <a href="#visit">Contact</a>
+          <div class="submit-row">
+            <button type="submit" id="submit-btn" class="btn btn-solid">Reserve My Trial Class</button>
+          </div>
+          <div id="form-msg" class="form-msg"></div>
+          <p class="form-note">Prefer email? Write to us directly at <a href="mailto:studio@example.com">[studio
+              email]</a>.</p>
+        </form>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Ember &amp; Barre Dance Studio.</span>
-      <button class="admin-toggle" id="admin-open">Studio owner? View inquiries</button>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="barre"></div>
+      <div class="footer-top" style="margin-top:34px;">
+        <a href="#top" class="logo"><span>Ketzev Studio</span></a>
+        <div class="footer-links">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#visit">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ketzev Studio.</span>
+        <button class="admin-toggle" id="admin-open">Studio owner? View inquiries</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>Trial class inquiries</h3>
+      <p class="sub">Demo view — reads directly from this artifact's storage. Only works while this page is open in
+        Claude.</p>
+      <div id="modal-body">Loading…</div>
+      <div class="modal-actions">
+        <button class="modal-clear" id="modal-clear">Clear demo data</button>
+        <button class="modal-close" id="modal-close">Close</button>
+      </div>
     </div>
   </div>
-</footer>
 
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal">
-    <h3>Trial class inquiries</h3>
-    <p class="sub">Demo view — reads directly from this artifact's storage. Only works while this page is open in Claude.</p>
-    <div id="modal-body">Loading…</div>
-    <div class="modal-actions">
-      <button class="modal-clear" id="modal-clear">Clear demo data</button>
-      <button class="modal-close" id="modal-close">Close</button>
-    </div>
-  </div>
-</div>
+  <script>
+    // --- nav scroll state ---
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
 
-<script>
-  // --- nav scroll state ---
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
+    // --- mobile menu ---
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
 
-  // --- mobile menu ---
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('nav-links');
-  hamburger.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    hamburger.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }));
+    // --- hero slide carousel ---
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.dot');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let slideIndex = 0;
+    let slideTimer;
 
-  // --- hero slide carousel ---
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.dot');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let slideIndex = 0;
-  let slideTimer;
+    function goToSlide(i) {
+      slides[slideIndex].classList.remove('active');
+      dots[slideIndex].classList.remove('active');
+      slideIndex = i;
+      slides[slideIndex].classList.add('active');
+      dots[slideIndex].classList.add('active');
+    }
+    function nextSlide() { goToSlide((slideIndex + 1) % slides.length); }
 
-  function goToSlide(i) {
-    slides[slideIndex].classList.remove('active');
-    dots[slideIndex].classList.remove('active');
-    slideIndex = i;
-    slides[slideIndex].classList.add('active');
-    dots[slideIndex].classList.add('active');
-  }
-  function nextSlide() { goToSlide((slideIndex + 1) % slides.length); }
+    dots.forEach(dot => dot.addEventListener('click', () => {
+      goToSlide(parseInt(dot.dataset.i, 10));
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = setInterval(nextSlide, 6000); }
+    }));
 
-  dots.forEach(dot => dot.addEventListener('click', () => {
-    goToSlide(parseInt(dot.dataset.i, 10));
-    if (slideTimer) { clearInterval(slideTimer); slideTimer = setInterval(nextSlide, 6000); }
-  }));
+    if (!reduceMotion) { slideTimer = setInterval(nextSlide, 6000); }
 
-  if (!reduceMotion) { slideTimer = setInterval(nextSlide, 6000); }
+    // --- scroll reveal ---
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
 
-  // --- scroll reveal ---
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+    // --- inquiry form ---
+    const form = document.getElementById('inquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formMsg = document.getElementById('form-msg');
 
-  // --- inquiry form ---
-  const form = document.getElementById('inquiry-form');
-  const submitBtn = document.getElementById('submit-btn');
-  const formMsg = document.getElementById('form-msg');
+    // Paste your Google Apps Script Web App URL here once it's deployed (see setup notes).
+    // Until you do, the form still works via Claude's demo storage / the email fallback below.
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6z7SlsmsCKwC0JRHQ00MZLmyHXIlpJ-9wn_P5XB_9OP0Bfo7iY23wWjuWLrcV6oQj/exec';
 
-  // Paste your Google Apps Script Web App URL here once it's deployed (see setup notes).
-  // Until you do, the form still works via Claude's demo storage / the email fallback below.
-  const APPS_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
-
-  function showMsg(text, type) {
-    formMsg.textContent = text;
-    formMsg.className = 'form-msg show ' + type;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if (form.website.value.trim() !== '') {
-      showMsg('Got it — we will reach out within a day to confirm your trial class.', 'ok');
-      form.reset();
-      return;
+    function showMsg(text, type) {
+      formMsg.textContent = text;
+      formMsg.className = 'form-msg show ' + type;
     }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-    const data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      classInterest: form.classInterest.value,
-      preferredTime: form.preferredTime.value,
-      message: form.message.value.trim(),
-      website: form.website.value.trim(),
-      submittedAt: new Date().toISOString()
-    };
-
-    let saved = await saveToClaudeStorage(data);
-    if (!saved) saved = await saveToAppsScript(data);
-
-    if (saved) {
-      showMsg('Got it, ' + data.name + ' — we will reach out within a day to confirm your trial class.', 'ok');
-      form.reset();
-    } else {
-      sendByEmail(data);
-      showMsg('Opening your email app to send this inquiry directly — no backend is connected yet.', 'err');
-    }
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Reserve My Trial Class';
-  });
-
-  async function saveToClaudeStorage(data) {
-    try {
-      if (!window.storage) return false;
-      const key = 'inquiry:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      const result = await window.storage.set(key, JSON.stringify(data), true);
-      return !!result;
-    } catch (err) { return false; }
-  }
-
-  async function saveToAppsScript(data) {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) return false;
-    try {
-      const fd = new FormData();
-      Object.entries(data).forEach(([k, v]) => fd.append(k, v));
-      await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd });
-      return true;
-    } catch (err) { return false; }
-  }
-
-  function sendByEmail(data) {
-    const subject = encodeURIComponent('Trial class inquiry — ' + data.name);
-    const body = encodeURIComponent(
-      'Name: ' + data.name + '\n' +
-      'Email: ' + data.email + '\n' +
-      'Phone: ' + data.phone + '\n' +
-      'Class: ' + data.classInterest + '\n' +
-      'Preferred time: ' + data.preferredTime + '\n' +
-      'Message: ' + data.message
-    );
-    window.location.href = 'mailto:studio@example.com?subject=' + subject + '&body=' + body;
-  }
-
-  // --- admin demo panel ---
-  const overlay = document.getElementById('modal-overlay');
-  const modalBody = document.getElementById('modal-body');
-
-  document.getElementById('admin-open').addEventListener('click', async () => {
-    overlay.classList.add('show');
-    modalBody.textContent = 'Loading…';
-    try {
-      if (!window.storage) throw new Error('no-storage');
-      const list = await window.storage.list('inquiry:', true);
-      if (!list || !list.keys || list.keys.length === 0) {
-        modalBody.textContent = 'No inquiries yet.';
+      if (form.website.value.trim() !== '') {
+        showMsg('Got it — we will reach out within a day to confirm your trial class.', 'ok');
+        form.reset();
         return;
       }
-      const entries = [];
-      for (const k of list.keys) {
-        try {
-          const res = await window.storage.get(k, true);
-          if (res) entries.push(JSON.parse(res.value));
-        } catch (e) {}
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        classInterest: form.classInterest.value,
+        preferredTime: form.preferredTime.value,
+        message: form.message.value.trim(),
+        website: form.website.value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      let saved = await saveToClaudeStorage(data);
+      if (!saved) saved = await saveToAppsScript(data);
+
+      if (saved) {
+        showMsg('Got it, ' + data.name + ' — we will reach out within a day to confirm your trial class.', 'ok');
+        form.reset();
+      } else {
+        sendByEmail(data);
+        showMsg('Opening your email app to send this inquiry directly — no backend is connected yet.', 'err');
       }
-      entries.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
 
-      let html = '<table><thead><tr><th>Name</th><th>Contact</th><th>Class</th><th>Time</th><th>Note</th><th>Sent</th></tr></thead><tbody>';
-      entries.forEach(en => {
-        html += '<tr>' +
-          '<td>' + escapeHtml(en.name) + '</td>' +
-          '<td>' + escapeHtml(en.email) + (en.phone ? '<br>' + escapeHtml(en.phone) : '') + '</td>' +
-          '<td>' + escapeHtml(en.classInterest) + '</td>' +
-          '<td>' + escapeHtml(en.preferredTime) + '</td>' +
-          '<td>' + escapeHtml(en.message || '—') + '</td>' +
-          '<td>' + new Date(en.submittedAt).toLocaleString() + '</td>' +
-          '</tr>';
-      });
-      html += '</tbody></table>';
-      modalBody.innerHTML = html;
-    } catch (err) {
-      modalBody.textContent = 'Storage isn\'t available in this context.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Reserve My Trial Class';
+    });
+
+    async function saveToClaudeStorage(data) {
+      try {
+        if (!window.storage) return false;
+        const key = 'inquiry:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        const result = await window.storage.set(key, JSON.stringify(data), true);
+        return !!result;
+      } catch (err) { return false; }
     }
-  });
 
-  document.getElementById('modal-clear').addEventListener('click', async () => {
-    if (!window.storage) return;
-    if (!confirm('Delete all demo inquiries? This cannot be undone.')) return;
-    const list = await window.storage.list('inquiry:', true);
-    if (list && list.keys) {
-      for (const k of list.keys) { try { await window.storage.delete(k, true); } catch (e) {} }
+    async function saveToAppsScript(data) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) return false;
+      try {
+        const fd = new FormData();
+        Object.entries(data).forEach(([k, v]) => fd.append(k, v));
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd });
+        return true;
+      } catch (err) { return false; }
     }
-    document.getElementById('admin-open').click();
-  });
 
-  document.getElementById('modal-close').addEventListener('click', () => overlay.classList.remove('show'));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+    function sendByEmail(data) {
+      const subject = encodeURIComponent('Trial class inquiry — ' + data.name);
+      const body = encodeURIComponent(
+        'Name: ' + data.name + '\n' +
+        'Email: ' + data.email + '\n' +
+        'Phone: ' + data.phone + '\n' +
+        'Class: ' + data.classInterest + '\n' +
+        'Preferred time: ' + data.preferredTime + '\n' +
+        'Message: ' + data.message
+      );
+      window.location.href = 'mailto:studio@example.com?subject=' + subject + '&body=' + body;
+    }
 
-  function escapeHtml(str) {
-    const d = document.createElement('div');
-    d.textContent = str || '';
-    return d.innerHTML;
-  }
-</script>
+    // --- admin demo panel ---
+    const overlay = document.getElementById('modal-overlay');
+    const modalBody = document.getElementById('modal-body');
+
+    document.getElementById('admin-open').addEventListener('click', async () => {
+      overlay.classList.add('show');
+      modalBody.textContent = 'Loading…';
+      try {
+        if (!window.storage) throw new Error('no-storage');
+        const list = await window.storage.list('inquiry:', true);
+        if (!list || !list.keys || list.keys.length === 0) {
+          modalBody.textContent = 'No inquiries yet.';
+          return;
+        }
+        const entries = [];
+        for (const k of list.keys) {
+          try {
+            const res = await window.storage.get(k, true);
+            if (res) entries.push(JSON.parse(res.value));
+          } catch (e) { }
+        }
+        entries.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+        let html = '<table><thead><tr><th>Name</th><th>Contact</th><th>Class</th><th>Time</th><th>Note</th><th>Sent</th></tr></thead><tbody>';
+        entries.forEach(en => {
+          html += '<tr>' +
+            '<td>' + escapeHtml(en.name) + '</td>' +
+            '<td>' + escapeHtml(en.email) + (en.phone ? '<br>' + escapeHtml(en.phone) : '') + '</td>' +
+            '<td>' + escapeHtml(en.classInterest) + '</td>' +
+            '<td>' + escapeHtml(en.preferredTime) + '</td>' +
+            '<td>' + escapeHtml(en.message || '—') + '</td>' +
+            '<td>' + new Date(en.submittedAt).toLocaleString() + '</td>' +
+            '</tr>';
+        });
+        html += '</tbody></table>';
+        modalBody.innerHTML = html;
+      } catch (err) {
+        modalBody.textContent = 'Storage isn\'t available in this context.';
+      }
+    });
+
+    document.getElementById('modal-clear').addEventListener('click', async () => {
+      if (!window.storage) return;
+      if (!confirm('Delete all demo inquiries? This cannot be undone.')) return;
+      const list = await window.storage.list('inquiry:', true);
+      if (list && list.keys) {
+        for (const k of list.keys) { try { await window.storage.delete(k, true); } catch (e) { } }
+      }
+      document.getElementById('admin-open').click();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => overlay.classList.remove('show'));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str || '';
+      return d.innerHTML;
+    }
+  </script>
 
 </body>
+
 </html>

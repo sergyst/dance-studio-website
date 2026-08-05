@@ -1,681 +1,1483 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>סטודיו קצב — ריקוד לכל הגילאים</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FFFFFF;
-    --blue:#DEEEF3;
-    --blue-deep:#C9E2EA;
-    --ink:#2B2B2E;
-    --muted:#6E6E76;
-    --rose:#D98A98;
-    --rose-deep:#C46E7E;
-    --card-shadow: 0 14px 40px rgba(43,37,46,0.08);
-    --line: rgba(43,37,46,0.10);
-    --footer-bg:#2C2A2E;
-    --footer-text:#F3ECE7;
-    --footer-muted:#B9AEB4;
-    --max: 1180px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:'Rubik', sans-serif; font-weight:400; line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{ margin:0; font-family:'Rubik', sans-serif; font-weight:700; color:var(--ink); }
-  .accent-serif{ font-family:'Frank Ruhl Libre', serif; font-weight:600; }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
-  .eyebrow{ font-size:13px; font-weight:700; letter-spacing:0.03em; color:var(--rose-deep); margin-bottom:12px; display:block; }
-  .accent-line{width:52px; height:2px; background:var(--rose); border-radius:2px; margin:0 0 18px;}
-  :focus-visible{outline:2px solid var(--rose-deep); outline-offset:3px;}
-
-  /* --- nav --- */
-  .nav{ position:fixed; top:0; left:0; right:0; z-index:100; padding:26px 0; transition: background .35s ease, padding .35s ease, box-shadow .35s ease; }
-  .nav.scrolled{ background:rgba(255,255,255,0.96); backdrop-filter:blur(10px); padding:14px 0; box-shadow:0 4px 24px rgba(43,37,46,0.06); }
-  .nav .wrap{display:flex; align-items:center; justify-content:space-between;}
-  .logo{ font-family:'Frank Ruhl Libre', serif; font-size:23px; font-weight:600; color:#fff; transition:color .35s ease; }
-  .nav.scrolled .logo{ color:var(--ink); }
-  .logo span{color:var(--rose);}
-  .nav-links{display:flex; gap:32px; align-items:center; font-size:15px; font-weight:600;}
-  .nav-links a:not(.btn){color:#fff; transition:color .3s ease; opacity:0.95;}
-  .nav.scrolled .nav-links a:not(.btn){color:var(--ink);}
-  .nav-links a:not(.btn):hover{color:var(--rose);}
-  .btn{ display:inline-block; padding:12px 26px; border-radius:30px; font-weight:600; font-size:14px; cursor:pointer; border:none; transition:transform .25s ease, box-shadow .25s ease; }
-  .btn-solid{background:var(--rose-deep); color:#fff; box-shadow:0 8px 20px rgba(196,110,126,0.3);}
-  .btn-solid:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(196,110,126,0.4);}
-  .btn-hero{ display:inline-block; padding:15px 34px; border-radius:30px; font-weight:600; font-size:14px; border:1.5px solid #fff; color:#fff; background:transparent; transition:all .3s ease; }
-  .btn-hero:hover{background:#fff; color:var(--ink);}
-  .lang-toggle{ border:1px solid currentColor; border-radius:20px; padding:6px 14px !important; font-size:12px !important; opacity:0.85;}
-  .lang-toggle:hover{opacity:1;}
-
-  .hamburger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; z-index:110; }
-  .hamburger span{ width:24px; height:2px; background:#fff; transition:all .3s ease; }
-  .nav.scrolled .hamburger span{background:var(--ink);}
-  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .hamburger.active span:nth-child(2){opacity:0;}
-  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-  @media (max-width:760px){
-    .hamburger{display:flex;}
-    .nav-links{
-      position:absolute; top:100%; right:0; left:0; flex-direction:column; align-items:flex-start;
-      background:#fff; padding:8px 32px 24px; gap:6px; box-shadow:0 12px 24px rgba(43,37,46,0.1);
-      max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .35s ease, padding .35s ease;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סטודיו קצב — ריקוד לכל הגילאים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --blue: #DEEEF3;
+      --blue-deep: #C9E2EA;
+      --ink: #2B2B2E;
+      --muted: #6E6E76;
+      --rose: #D98A98;
+      --rose-deep: #C46E7E;
+      --card-shadow: 0 14px 40px rgba(43, 37, 46, 0.08);
+      --line: rgba(43, 37, 46, 0.10);
+      --footer-bg: #2C2A2E;
+      --footer-text: #F3ECE7;
+      --footer-muted: #B9AEB4;
+      --max: 1180px;
     }
-    .nav-links.open{ max-height:400px; opacity:1; padding:16px 32px 28px; }
-    .nav-links a:not(.btn){ color:var(--ink) !important; padding:10px 0; width:100%; }
-    .nav-links .btn{ margin-top:8px; }
-  }
 
-  /* --- hero --- */
-  .hero{ position:relative; min-height:100vh; display:flex; align-items:flex-end; padding-bottom:100px; overflow:hidden; }
-  .hero-slide{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.4s ease; }
-  .hero-slide.active{opacity:1;}
-  .hero-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,25,32,0.15) 0%, rgba(30,25,32,0.35) 55%, rgba(30,25,32,0.6) 100%); z-index:1; }
-  .hero-content{position:relative; z-index:2;}
-  .hero h1{ font-size:clamp(36px, 6.2vw, 60px); line-height:1.22; color:#fff; font-weight:700; }
-  .hero h1 .line2{ display:block; font-weight:600; font-size:0.86em; opacity:0.96; }
-  .hero-sub{ color:#fff; opacity:0.92; font-size:15px; font-weight:500; margin:20px 0 30px; }
-  .hero-dots{ display:flex; gap:10px; margin-top:44px; }
-  .dot{ width:9px; height:9px; border-radius:50%; border:1.5px solid #fff; background:transparent; padding:0; cursor:pointer; transition:background .3s ease; }
-  .dot.active{background:#fff;}
+    * {
+      box-sizing: border-box;
+    }
 
-  /* --- sections --- */
-  section{padding:110px 0;}
-  .section-head{max-width:640px; margin-bottom:56px;}
-  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
-  .section-head h2{font-size:clamp(26px, 3.4vw, 38px);}
-  .panel{background:var(--blue);}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* --- intro / welcome --- */
-  .intro-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding-bottom:70px; border-bottom:1px solid var(--line); margin-bottom:70px; }
-  .intro-title h2{ font-family:'Frank Ruhl Libre', serif; font-weight:600; font-size:clamp(26px,3.2vw,38px); line-height:1.4; }
-  .intro-copy p{ color:var(--muted); font-size:16px; }
-  @media (max-width:800px){ .intro-grid{grid-template-columns:1fr; text-align:center; gap:26px;} .intro-title .accent-line{margin-left:auto; margin-right:auto;} }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
-  .about-grid img{border-radius:14px; width:100%; height:460px; object-fit:cover; box-shadow:var(--card-shadow);}
-  .about-copy p{color:var(--muted); font-size:16px; margin:0 0 18px;}
-  @media (max-width:860px){ .about-grid{grid-template-columns:1fr; gap:36px;} .about-grid img{height:320px;} .about-grid .about-copy{order:2;} }
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-  /* --- highlights (3-card, blue) --- */
-  .highlight-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
-  @media (max-width:860px){ .highlight-grid{grid-template-columns:1fr;} }
-  .highlight-card{ background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--card-shadow); }
-  .highlight-card img{ width:100%; height:210px; object-fit:cover; }
-  .highlight-card .body{ padding:24px 24px 30px; }
-  .highlight-card h3{ font-size:19px; margin-bottom:10px; }
-  .highlight-card p{ color:var(--muted); font-size:14.5px; margin:0; }
+    .accent-serif {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-weight: 600;
+    }
 
-  /* --- classes grid --- */
-  .classes-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
-  @media (max-width:900px){ .classes-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:600px){ .classes-grid{grid-template-columns:1fr;} }
-  .class-card{ background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--card-shadow); display:flex; flex-direction:column; }
-  .class-card .media{height:210px; overflow:hidden;}
-  .class-card .media img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease;}
-  .class-card:hover .media img{transform:scale(1.06);}
-  .class-card .tick{height:2px; background:var(--rose); width:0; transition:width .5s ease;}
-  .class-card:hover .tick, .class-card:focus-within .tick{width:100%;}
-  .class-card .body{padding:24px 22px 26px;}
-  .class-card h3{font-size:20px; margin-bottom:9px;}
-  .class-card .desc{color:var(--muted); font-size:14.5px; margin-bottom:16px;}
-  .class-card .facts{display:flex; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:600; color:var(--rose-deep);}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  .class-card.text-only{ justify-content:center; background:linear-gradient(160deg, rgba(217,138,152,0.10), rgba(222,238,243,0.5)); padding:34px 26px; }
-  .class-card.text-only h3{font-size:21px;}
-  .class-card.text-only .desc{color:var(--ink); opacity:0.75; font-size:15px;}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in-view{opacity:1; transform:none;}
-  @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1; transform:none; transition:none;}
-    .class-card .media img{transition:none;}
-    .hero-slide{transition:none;}
-    html{scroll-behavior:auto;}
-  }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-  /* --- reviews --- */
-  .quotes{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
-  @media (max-width:760px){ .quotes{grid-template-columns:1fr;} }
-  .quote{ background:#fff; padding:32px; border-radius:14px; box-shadow:var(--card-shadow); }
-  .quote p{font-family:'Frank Ruhl Libre', serif; font-size:19px; color:var(--ink); margin:0 0 16px;}
-  .quote cite{font-style:normal; font-size:14px; color:var(--muted); font-weight:600;}
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--rose-deep);
+      margin-bottom: 12px;
+      display: block;
+    }
 
-  /* --- contact --- */
-  .contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px;}
-  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:44px;} }
-  .contact-info p{color:var(--muted); font-size:16px; margin-bottom:28px; max-width:40ch;}
-  .info-line{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line); font-size:15px;}
-  .info-line strong{min-width:90px; color:var(--rose-deep); font-weight:700; font-size:13px; padding-top:2px;}
-  .info-line span{color:var(--ink);}
+    .accent-line {
+      width: 52px;
+      height: 2px;
+      background: var(--rose);
+      border-radius: 2px;
+      margin: 0 0 18px;
+    }
 
-  form{background:#fff; border-radius:16px; padding:36px; box-shadow:var(--card-shadow);}
-  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-  @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
-  .field{margin-bottom:20px;}
-  .field label{display:block; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:8px;}
-  .field input, .field select, .field textarea{
-    width:100%; background:#FBF9F7; border:1px solid var(--line); color:var(--ink);
-    padding:12px 14px; font-family:'Rubik', sans-serif; font-size:15px; border-radius:10px; transition:border-color .2s ease;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--rose); outline:none;}
-  .field textarea{resize:vertical; min-height:90px;}
-  .form-note{font-size:14px; color:var(--muted); margin-top:16px;}
-  .form-note a{color:var(--rose-deep); border-bottom:1px solid rgba(196,110,126,0.4);}
-  .submit-row{display:flex; align-items:center; gap:18px; margin-top:6px;}
-  .form-msg{font-size:14px; padding:16px 18px; border-radius:10px; display:none;}
-  .form-msg.show{display:block;}
-  .form-msg.ok{background:rgba(217,138,152,0.12); border:1px solid var(--rose); color:var(--rose-deep);}
-  .form-msg.err{background:rgba(196,80,80,0.08); border:1px solid #d18686; color:#a8515a;}
-  button[type="submit"]{border:none; cursor:pointer; font-family:'Rubik', sans-serif;}
-  button[type="submit"]:disabled{opacity:0.6; cursor:progress;}
+    :focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 3px;
+    }
 
-  /* --- footer --- */
-  footer{ background:var(--footer-bg); color:var(--footer-text); padding:56px 0 40px; }
-  .barre{position:relative; height:14px;}
-  .barre::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rose);transform:translateY(-50%);}
-  .barre::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to left, var(--rose) 0 2px, transparent 2px 44px);opacity:.6;}
-  .footer-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; flex-wrap:wrap; gap:20px;}
-  footer .logo{color:var(--footer-text);}
-  .footer-links{display:flex; gap:26px; font-size:14px; color:var(--footer-muted);}
-  .footer-links a:hover{color:var(--rose);}
-  .footer-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:34px; font-size:14px; color:var(--footer-muted); flex-wrap:wrap; gap:12px;}
-  .admin-toggle{background:none; border:none; color:var(--footer-muted); font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; opacity:0.7; font-family:'Rubik',sans-serif;}
-  .admin-toggle:hover{opacity:1;}
+    /* --- nav --- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 26px 0;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
+    }
 
-  /* --- admin modal (demo only) --- */
-  .modal-overlay{ position:fixed; inset:0; background:rgba(43,37,46,0.55); display:none; align-items:center; justify-content:center; z-index:200; padding:24px; }
-  .modal-overlay.show{display:flex;}
-  .modal{ background:#fff; border-radius:16px; max-width:720px; width:100%; max-height:80vh; overflow:auto; padding:32px; box-shadow:0 30px 60px rgba(0,0,0,0.25); }
-  .modal h3{font-size:22px; margin-bottom:8px; font-weight:600;}
-  .modal .sub{color:var(--muted); font-size:14px; margin-bottom:24px;}
-  .modal table{width:100%; border-collapse:collapse; font-size:14px;}
-  .modal th, .modal td{text-align:right; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
-  .modal th{color:var(--rose-deep); font-size:12px;}
-  .modal-actions{display:flex; justify-content:space-between; margin-top:24px; gap:12px; flex-wrap:wrap;}
-  .modal-close{cursor:pointer; background:#F3ECE7; border:none; color:var(--ink); padding:10px 18px; border-radius:30px; font-family:'Rubik',sans-serif; font-size:13px;}
-  .modal-clear{cursor:pointer; background:none; border:1px solid #d18686; color:#a8515a; padding:10px 18px; border-radius:30px; font-family:'Rubik',sans-serif; font-size:13px;}
-</style>
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 14px 0;
+      box-shadow: 0 4px 24px rgba(43, 37, 46, 0.06);
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 23px;
+      font-weight: 600;
+      color: #fff;
+      transition: color .35s ease;
+    }
+
+    .nav.scrolled .logo {
+      color: var(--ink);
+    }
+
+    .logo span {
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a:not(.btn) {
+      color: #fff;
+      transition: color .3s ease;
+      opacity: 0.95;
+    }
+
+    .nav.scrolled .nav-links a:not(.btn) {
+      color: var(--ink);
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--rose);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .btn-solid {
+      background: var(--rose-deep);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(196, 110, 126, 0.3);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(196, 110, 126, 0.4);
+    }
+
+    .btn-hero {
+      display: inline-block;
+      padding: 15px 34px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1.5px solid #fff;
+      color: #fff;
+      background: transparent;
+      transition: all .3s ease;
+    }
+
+    .btn-hero:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .lang-toggle {
+      border: 1px solid currentColor;
+      border-radius: 20px;
+      padding: 6px 14px !important;
+      font-size: 12px !important;
+      opacity: 0.85;
+    }
+
+    .lang-toggle:hover {
+      opacity: 1;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 110;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all .3s ease;
+    }
+
+    .nav.scrolled .hamburger span {
+      background: var(--ink);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width:760px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        background: #fff;
+        padding: 8px 32px 24px;
+        gap: 6px;
+        box-shadow: 0 12px 24px rgba(43, 37, 46, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height .35s ease, opacity .35s ease, padding .35s ease;
+      }
+
+      .nav-links.open {
+        max-height: 400px;
+        opacity: 1;
+        padding: 16px 32px 28px;
+      }
+
+      .nav-links a:not(.btn) {
+        color: var(--ink) !important;
+        padding: 10px 0;
+        width: 100%;
+      }
+
+      .nav-links .btn {
+        margin-top: 8px;
+      }
+    }
+
+    /* --- hero --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 100px;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30, 25, 32, 0.15) 0%, rgba(30, 25, 32, 0.35) 55%, rgba(30, 25, 32, 0.6) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6.2vw, 60px);
+      line-height: 1.22;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero h1 .line2 {
+      display: block;
+      font-weight: 600;
+      font-size: 0.86em;
+      opacity: 0.96;
+    }
+
+    .hero-sub {
+      color: #fff;
+      opacity: 0.92;
+      font-size: 15px;
+      font-weight: 500;
+      margin: 20px 0 30px;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 10px;
+      margin-top: 44px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: background .3s ease;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+
+    /* --- sections --- */
+    section {
+      padding: 110px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+    }
+
+    .panel {
+      background: var(--blue);
+    }
+
+    /* --- intro / welcome --- */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding-bottom: 70px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 70px;
+    }
+
+    .intro-title h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-weight: 600;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.4;
+    }
+
+    .intro-copy p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    @media (max-width:800px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 26px;
+      }
+
+      .intro-title .accent-line {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      border-radius: 14px;
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      box-shadow: var(--card-shadow);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 18px;
+    }
+
+    @media (max-width:860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-grid img {
+        height: 320px;
+      }
+
+      .about-grid .about-copy {
+        order: 2;
+      }
+    }
+
+    /* --- highlights (3-card, blue) --- */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    @media (max-width:860px) {
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .highlight-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .highlight-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .highlight-card .body {
+      padding: 24px 24px 30px;
+    }
+
+    .highlight-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    /* --- classes grid --- */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width:900px) {
+      .classes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:600px) {
+      .classes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .class-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .class-card .media {
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .class-card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .class-card:hover .media img {
+      transform: scale(1.06);
+    }
+
+    .class-card .tick {
+      height: 2px;
+      background: var(--rose);
+      width: 0;
+      transition: width .5s ease;
+    }
+
+    .class-card:hover .tick,
+    .class-card:focus-within .tick {
+      width: 100%;
+    }
+
+    .class-card .body {
+      padding: 24px 22px 26px;
+    }
+
+    .class-card h3 {
+      font-size: 20px;
+      margin-bottom: 9px;
+    }
+
+    .class-card .desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .class-card .facts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    .class-card.text-only {
+      justify-content: center;
+      background: linear-gradient(160deg, rgba(217, 138, 152, 0.10), rgba(222, 238, 243, 0.5));
+      padding: 34px 26px;
+    }
+
+    .class-card.text-only h3 {
+      font-size: 21px;
+    }
+
+    .class-card.text-only .desc {
+      color: var(--ink);
+      opacity: 0.75;
+      font-size: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .class-card .media img {
+        transition: none;
+      }
+
+      .hero-slide {
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* --- reviews --- */
+    .quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width:760px) {
+      .quotes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote {
+      background: #fff;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quote p {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 19px;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .quote cite {
+      font-style: normal;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* --- contact --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 60px;
+    }
+
+    @media (max-width:900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 28px;
+      max-width: 40ch;
+    }
+
+    .info-line {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .info-line strong {
+      min-width: 90px;
+      color: var(--rose-deep);
+      font-weight: 700;
+      font-size: 13px;
+      padding-top: 2px;
+    }
+
+    .info-line span {
+      color: var(--ink);
+    }
+
+    form {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width:520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #FBF9F7;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 12px 14px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 15px;
+      border-radius: 10px;
+      transition: border-color .2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--rose);
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .form-note a {
+      color: var(--rose-deep);
+      border-bottom: 1px solid rgba(196, 110, 126, 0.4);
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .form-msg {
+      font-size: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .form-msg.show {
+      display: block;
+    }
+
+    .form-msg.ok {
+      background: rgba(217, 138, 152, 0.12);
+      border: 1px solid var(--rose);
+      color: var(--rose-deep);
+    }
+
+    .form-msg.err {
+      background: rgba(196, 80, 80, 0.08);
+      border: 1px solid #d18686;
+      color: #a8515a;
+    }
+
+    button[type="submit"] {
+      border: none;
+      cursor: pointer;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+
+    /* --- footer --- */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 56px 0 40px;
+    }
+
+    .barre {
+      position: relative;
+      height: 14px;
+    }
+
+    .barre::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--rose);
+      transform: translateY(-50%);
+    }
+
+    .barre::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(to left, var(--rose) 0 2px, transparent 2px 44px);
+      opacity: .6;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer .logo {
+      color: var(--footer-text);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--footer-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 34px;
+      font-size: 14px;
+      color: var(--footer-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-toggle {
+      background: none;
+      border: none;
+      color: var(--footer-muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0.7;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .admin-toggle:hover {
+      opacity: 1;
+    }
+
+    /* --- admin modal (demo only) --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 37, 46, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 24px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 80vh;
+      overflow: auto;
+      padding: 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .modal .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .modal table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .modal th,
+    .modal td {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .modal th {
+      color: var(--rose-deep);
+      font-size: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      background: #F3ECE7;
+      border: none;
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+    }
+
+    .modal-clear {
+      cursor: pointer;
+      background: none;
+      border: 1px solid #d18686;
+      color: #a8515a;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+    }
+  </style>
 </head>
+
 <body>
 
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo">סטודיו <span>קצב</span></a>
-    <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a href="#classes">חוגים</a>
-      <a href="#about">אודות</a>
-      <a href="#reviews">המלצות</a>
-      <a href="en/index.html" class="lang-toggle">EN</a>
-      <a href="#visit" class="btn btn-solid">קבעו שיעור ניסיון</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/8935233/pexels-photo-8935233.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
-  <div class="hero-overlay"></div>
-  <div class="wrap hero-content">
-    <h1>חוגי ריקוד<span class="line2">שיקדמו אתכם קדימה</span></h1>
-    <p class="hero-sub">חוגים לילדים ולמבוגרים</p>
-    <a href="#visit" class="btn-hero">קבעו עכשיו!</a>
-    <div class="hero-dots">
-      <button class="dot active" data-i="0" aria-label="שקופית 1"></button>
-      <button class="dot" data-i="1" aria-label="שקופית 2"></button>
-      <button class="dot" data-i="2" aria-label="שקופית 3"></button>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="wrap">
-    <div class="intro-grid">
-      <div class="intro-title reveal">
-        <span class="eyebrow">הסטודיו</span>
-        <h2 class="accent-serif">ברוכים הבאים<br>לסטודיו קצב</h2>
-      </div>
-      <div class="intro-copy reveal">
-        <p>סטודיו לריקוד בלב העיר, עם חוגים שמבוססים על טכניקה אמיתית וחינוך תנועה מקיף לילדים ולמבוגרים — מהפְּליֶה הראשון ועד למופע הראשון על הבמה.</p>
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="logo">סטודיו <span>קצב</span></a>
+      <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#classes">חוגים</a>
+        <a href="#about">אודות</a>
+        <a href="#reviews">המלצות</a>
+        <a href="en/index.html" class="lang-toggle">EN</a>
+        <a href="#visit" class="btn btn-solid">קבעו שיעור ניסיון</a>
       </div>
     </div>
+  </nav>
 
-    <div class="about-grid">
-      <img class="reveal" src="https://images.pexels.com/photos/8935618/pexels-photo-8935618.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="רקדנית בלט בתוך סטודיו קצב">
-      <div class="about-copy reveal">
-        <span class="eyebrow">לדמיין וליצור</span>
-        <h2 style="font-size:clamp(22px,2.6vw,30px); margin-bottom:18px;">חדר שנבנה גם למתחילים וגם לרקדנים ותיקים.</h2>
-        <p>כל שיעור מתחיל באותו אופן: ידיים על המוט, כפות רגליים מוצאות את הפוזיציה הראשונה, נשימה לפני התנועה. מה שקורה אחר כך תלוי לגמרי בחדר — ילדים בני שש שרודפים אחרי הפירואט הראשון שלהם, בני נוער שבונים מופע לקראת ערב החורף, מבוגרים שמגיעים ישר מהעבודה לשעה שכולה שלהם.</p>
-        <p>הרצפה קפיצית, המראות כנות, והמוזיקה חזקה מספיק כדי להניע אתכם ושקטה מספיק כדי לשמוע תיקון.</p>
+  <header class="hero" id="top">
+    <div class="hero-slide active"
+      style="background-image:url('https://images.pexels.com/photos/8935233/pexels-photo-8935233.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-slide"
+      style="background-image:url('https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-slide"
+      style="background-image:url('https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=1800')">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <h1>חוגי ריקוד<span class="line2">שיקדמו אתכם קדימה</span></h1>
+      <p class="hero-sub">חוגים לילדים ולמבוגרים</p>
+      <a href="#visit" class="btn-hero">קבעו עכשיו!</a>
+      <div class="hero-dots">
+        <button class="dot active" data-i="0" aria-label="שקופית 1"></button>
+        <button class="dot" data-i="1" aria-label="שקופית 2"></button>
+        <button class="dot" data-i="2" aria-label="שקופית 3"></button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="panel">
-  <div class="wrap">
-    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
-      <span class="eyebrow">למה לרקוד איתנו</span>
-      <h2>מה שהופך את השיעור כאן לשונה</h2>
-    </div>
-    <div class="highlight-grid">
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=700" alt="רקדן מתאמן על טכניקה ליד המוט">
-        <div class="body">
-          <h3>טכניקה אמיתית מהיום הראשון</h3>
-          <p>כל שיעור נפתח במוט. טכניקה נכונה היא לא תוספת כאן — היא נקודת ההתחלה, גם לבני שש וגם למבוגרים.</p>
+  <section id="about">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-title reveal">
+          <span class="eyebrow">הסטודיו</span>
+          <h2 class="accent-serif">ברוכים הבאים<br>לסטודיו קצב</h2>
         </div>
-      </div>
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=700" alt="רקדנים יושבים יחד בין השיעורים">
-        <div class="body">
-          <h3>סטודיו אחד, כל הגילאים</h3>
-          <p>מתנועה יצירתית בגיל שלוש ועד מבוגרים מתחילים — כולם מתאמנים תחת אותה קורת גג ואותה תשומת לב.</p>
-        </div>
-      </div>
-      <div class="highlight-card reveal">
-        <img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=700" alt="ילדים רוקדים יחד, בונים ביטחון עצמי">
-        <div class="body">
-          <h3>במות אמיתיות, ביטחון אמיתי</h3>
-          <p>שני מופעים בשנה הופכים את התרגול להופעה — הרגע שכל רקדן זוכר עוד הרבה אחרי סוף העונה.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="classes">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">חוגים</span>
-      <h2>שש דרכים אל הרחבה</h2>
-    </div>
-    <div class="classes-grid">
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=800" alt="רקדנית בלט מתאמנת מול מראת הסטודיו"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>בלט קלאסי</h3>
-          <p class="desc">התשתית. עבודת מוט, פוזיציות ותנועות ידיים — טכניקה שנבנית צעד אחר צעד.</p>
-          <div class="facts"><span>גילאי 6+</span><span>·</span><span>מתחילים עד מתקדמים</span></div>
+        <div class="intro-copy reveal">
+          <p>סטודיו לריקוד בלב העיר, עם חוגים שמבוססים על טכניקה אמיתית וחינוך תנועה מקיף לילדים ולמבוגרים — מהפְּליֶה
+            הראשון ועד למופע הראשון על הבמה.</p>
         </div>
       </div>
 
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/8853876/pexels-photo-8853876.jpeg?auto=compress&cs=tinysrgb&w=800" alt="רקדן קונטמפררי בתנועה, משתקף במראת הסטודיו"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>קונטמפררי</h3>
-          <p class="desc">המקום שבו הטכניקה פוגשת את הרגש. עבודת רצפה, ריליס ומשפטי תנועה שנבנו לביטוי אישי.</p>
-          <div class="facts"><span>גילאי 10+</span><span>·</span><span>מתקדמים ומעלה</span></div>
+      <div class="about-grid">
+        <img class="reveal"
+          src="https://images.pexels.com/photos/8935618/pexels-photo-8935618.jpeg?auto=compress&cs=tinysrgb&w=1000"
+          alt="רקדנית בלט בתוך סטודיו קצב">
+        <div class="about-copy reveal">
+          <span class="eyebrow">לדמיין וליצור</span>
+          <h2 style="font-size:clamp(22px,2.6vw,30px); margin-bottom:18px;">חדר שנבנה גם למתחילים וגם לרקדנים ותיקים.
+          </h2>
+          <p>כל שיעור מתחיל באותו אופן: ידיים על המוט, כפות רגליים מוצאות את הפוזיציה הראשונה, נשימה לפני התנועה. מה
+            שקורה אחר כך תלוי לגמרי בחדר — ילדים בני שש שרודפים אחרי הפירואט הראשון שלהם, בני נוער שבונים מופע לקראת ערב
+            החורף, מבוגרים שמגיעים ישר מהעבודה לשעה שכולה שלהם.</p>
+          <p>הרצפה קפיצית, המראות כנות, והמוזיקה חזקה מספיק כדי להניע אתכם ושקטה מספיק כדי לשמוע תיקון.</p>
         </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/2820896/pexels-photo-2820896.jpeg?auto=compress&cs=tinysrgb&w=800" alt="רקדן היפ הופ מבצע תנועת רחוב אנרגטית"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>היפ הופ ורחוב</h3>
-          <p class="desc">גרוב, איזולציות, פריסטייל. כוריאוגרפיה אנרגטית על המוזיקה שאתם באמת מקשיבים לה.</p>
-          <div class="facts"><span>גילאי 8+</span><span>·</span><span>כל הרמות</span></div>
-        </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/18812920/pexels-photo-18812920.jpeg?auto=compress&cs=tinysrgb&w=800" alt="זוג רוקד בפוזיציית ריקוד סלוני אלגנטית"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>לטינו וסלוניים</h3>
-          <p class="desc">סלסה, צ'ה-צ'ה, רומבה — ריקוד זוגות בשביל הכיף הפשוט של לזוז עם מישהו.</p>
-          <div class="facts"><span>מבוגרים</span><span>·</span><span>אפשר להגיע גם בלי פרטנר</span></div>
-        </div>
-      </div>
-
-      <div class="class-card reveal">
-        <div class="media"><img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=800" alt="ילדים קטנים רוקדים יחד בסטודיו בהיר ומשמח"></div>
-        <div class="tick"></div>
-        <div class="body">
-          <h3>תנועה יצירתית לילדים</h3>
-          <p class="desc">קצב, דמיון וקואורדינציה לקטנטנים — ריקוד כמשחק, לא כהופעה.</p>
-          <div class="facts"><span>גילאי 3–5</span><span>·</span><span>מוזמנים לשיעור ראשון</span></div>
-        </div>
-      </div>
-
-      <div class="class-card text-only reveal">
-        <h3>חדשים בעולם הריקוד?</h3>
-        <p class="desc">אף פעם לא הייתם בשיעור ריקוד? התחילו כאן. בלי חשש מהמראה, בלי צורך בניסיון — רק מוזיקה טובה ומורה סבלני.</p>
-        <div class="facts"><span>מבוגרים</span><span>·</span><span>לא נדרש ניסיון קודם</span></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="reviews" class="panel">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">המלצות</span>
-      <h2>מהרחבה, לא מהברושור</h2>
-    </div>
-    <div class="quotes">
-      <div class="quote reveal">
-        <p>"נרשמתי לשיעור קונטמפררי אחד כדי לנסות. שנתיים אחר כך אני עדיין לא מצליחה לעזוב."</p>
-        <cite>— נועה, תלמידת קונטמפררי</cite>
-      </div>
-      <div class="quote reveal">
-        <p>"לבת שלי יש יותר ביטחון עצמי כשהיא נכנסת לסטודיו מאשר כשהיא נכנסת לבית הספר. זה אומר הכל."</p>
-        <cite>— דנה, אמא לתלמידה</cite>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="visit">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <span class="eyebrow">בואו לבקר</span>
-        <h2 style="font-size:clamp(24px,3vw,34px); margin-bottom:20px;">בואו למצוא את החוג שלכם</h2>
-        <p>השאירו פרטים ונחזור אליכם כדי לקבוע שיעור ניסיון — בלי התחייבות, רק בואו לראות את החדר ולהרגיש את הרצפה.</p>
-        <div class="info-line"><strong>כתובת</strong><span>[הוסיפו כתובת סטודיו]</span></div>
-        <div class="info-line"><strong>טלפון</strong><span>[הוסיפו מספר טלפון]</span></div>
-        <div class="info-line"><strong>שעות</strong><span>א'–ה' 16:00–21:00 · ו' 10:00–13:00</span></div>
-        <div class="info-line"><strong>אימייל</strong><span>[הוסיפו אימייל סטודיו]</span></div>
+  <section class="panel">
+    <div class="wrap">
+      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+        <span class="eyebrow">למה לרקוד איתנו</span>
+        <h2>מה שהופך את השיעור כאן לשונה</h2>
       </div>
-
-      <form id="inquiry-form" class="reveal">
-        <div class="form-row">
-          <div class="field">
-            <label for="name">שם מלא</label>
-            <input type="text" id="name" name="name" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="email">אימייל</label>
-            <input type="email" id="email" name="email" required autocomplete="email">
+      <div class="highlight-grid">
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="רקדן מתאמן על טכניקה ליד המוט">
+          <div class="body">
+            <h3>טכניקה אמיתית מהיום הראשון</h3>
+            <p>כל שיעור נפתח במוט. טכניקה נכונה היא לא תוספת כאן — היא נקודת ההתחלה, גם לבני שש וגם למבוגרים.</p>
           </div>
         </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="phone">טלפון</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/6926634/pexels-photo-6926634.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="רקדנים יושבים יחד בין השיעורים">
+          <div class="body">
+            <h3>סטודיו אחד, כל הגילאים</h3>
+            <p>מתנועה יצירתית בגיל שלוש ועד מבוגרים מתחילים — כולם מתאמנים תחת אותה קורת גג ואותה תשומת לב.</p>
+          </div>
+        </div>
+        <div class="highlight-card reveal">
+          <img src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="ילדים רוקדים יחד, בונים ביטחון עצמי">
+          <div class="body">
+            <h3>במות אמיתיות, ביטחון אמיתי</h3>
+            <p>שני מופעים בשנה הופכים את התרגול להופעה — הרגע שכל רקדן זוכר עוד הרבה אחרי סוף העונה.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">חוגים</span>
+        <h2>שש דרכים אל הרחבה</h2>
+      </div>
+      <div class="classes-grid">
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/8853793/pexels-photo-8853793.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="רקדנית בלט מתאמנת מול מראת הסטודיו"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>בלט קלאסי</h3>
+            <p class="desc">התשתית. עבודת מוט, פוזיציות ותנועות ידיים — טכניקה שנבנית צעד אחר צעד.</p>
+            <div class="facts"><span>גילאי 6+</span><span>·</span><span>מתחילים עד מתקדמים</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/8853876/pexels-photo-8853876.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="רקדן קונטמפררי בתנועה, משתקף במראת הסטודיו"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>קונטמפררי</h3>
+            <p class="desc">המקום שבו הטכניקה פוגשת את הרגש. עבודת רצפה, ריליס ומשפטי תנועה שנבנו לביטוי אישי.</p>
+            <div class="facts"><span>גילאי 10+</span><span>·</span><span>מתקדמים ומעלה</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/2820896/pexels-photo-2820896.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="רקדן היפ הופ מבצע תנועת רחוב אנרגטית"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>היפ הופ ורחוב</h3>
+            <p class="desc">גרוב, איזולציות, פריסטייל. כוריאוגרפיה אנרגטית על המוזיקה שאתם באמת מקשיבים לה.</p>
+            <div class="facts"><span>גילאי 8+</span><span>·</span><span>כל הרמות</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/18812920/pexels-photo-18812920.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="זוג רוקד בפוזיציית ריקוד סלוני אלגנטית"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>לטינו וסלוניים</h3>
+            <p class="desc">סלסה, צ'ה-צ'ה, רומבה — ריקוד זוגות בשביל הכיף הפשוט של לזוז עם מישהו.</p>
+            <div class="facts"><span>מבוגרים</span><span>·</span><span>אפשר להגיע גם בלי פרטנר</span></div>
+          </div>
+        </div>
+
+        <div class="class-card reveal">
+          <div class="media"><img
+              src="https://images.pexels.com/photos/7667554/pexels-photo-7667554.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="ילדים קטנים רוקדים יחד בסטודיו בהיר ומשמח"></div>
+          <div class="tick"></div>
+          <div class="body">
+            <h3>תנועה יצירתית לילדים</h3>
+            <p class="desc">קצב, דמיון וקואורדינציה לקטנטנים — ריקוד כמשחק, לא כהופעה.</p>
+            <div class="facts"><span>גילאי 3–5</span><span>·</span><span>מוזמנים לשיעור ראשון</span></div>
+          </div>
+        </div>
+
+        <div class="class-card text-only reveal">
+          <h3>חדשים בעולם הריקוד?</h3>
+          <p class="desc">אף פעם לא הייתם בשיעור ריקוד? התחילו כאן. בלי חשש מהמראה, בלי צורך בניסיון — רק מוזיקה טובה
+            ומורה סבלני.</p>
+          <div class="facts"><span>מבוגרים</span><span>·</span><span>לא נדרש ניסיון קודם</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="panel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">המלצות</span>
+        <h2>מהרחבה, לא מהברושור</h2>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal">
+          <p>"נרשמתי לשיעור קונטמפררי אחד כדי לנסות. שנתיים אחר כך אני עדיין לא מצליחה לעזוב."</p>
+          <cite>— נועה, תלמידת קונטמפררי</cite>
+        </div>
+        <div class="quote reveal">
+          <p>"לבת שלי יש יותר ביטחון עצמי כשהיא נכנסת לסטודיו מאשר כשהיא נכנסת לבית הספר. זה אומר הכל."</p>
+          <cite>— דנה, אמא לתלמידה</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">בואו לבקר</span>
+          <h2 style="font-size:clamp(24px,3vw,34px); margin-bottom:20px;">בואו למצוא את החוג שלכם</h2>
+          <p>השאירו פרטים ונחזור אליכם כדי לקבוע שיעור ניסיון — בלי התחייבות, רק בואו לראות את החדר ולהרגיש את הרצפה.
+          </p>
+          <div class="info-line"><strong>כתובת</strong><span>[הוסיפו כתובת סטודיו]</span></div>
+          <div class="info-line"><strong>טלפון</strong><span>[הוסיפו מספר טלפון]</span></div>
+          <div class="info-line"><strong>שעות</strong><span>א'–ה' 16:00–21:00 · ו' 10:00–13:00</span></div>
+          <div class="info-line"><strong>אימייל</strong><span>[הוסיפו אימייל סטודיו]</span></div>
+        </div>
+
+        <form id="inquiry-form" class="reveal">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">שם מלא</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">אימייל</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">טלפון</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="classInterest">החוג שמעניין אתכם</label>
+              <select id="classInterest" name="classInterest">
+                <option>בלט קלאסי</option>
+                <option>קונטמפררי</option>
+                <option>היפ הופ ורחוב</option>
+                <option>לטינו וסלוניים</option>
+                <option>תנועה יצירתית לילדים</option>
+                <option>מבוגרים מתחילים</option>
+                <option>עדיין לא החלטתי</option>
+              </select>
+            </div>
           </div>
           <div class="field">
-            <label for="classInterest">החוג שמעניין אתכם</label>
-            <select id="classInterest" name="classInterest">
-              <option>בלט קלאסי</option>
-              <option>קונטמפררי</option>
-              <option>היפ הופ ורחוב</option>
-              <option>לטינו וסלוניים</option>
-              <option>תנועה יצירתית לילדים</option>
-              <option>מבוגרים מתחילים</option>
-              <option>עדיין לא החלטתי</option>
+            <label for="preferredTime">זמן מועדף לשיעור</label>
+            <select id="preferredTime" name="preferredTime">
+              <option>בקרים</option>
+              <option>אחר הצהריים</option>
+              <option>ערבים</option>
+              <option>סופי שבוע</option>
+              <option>גמיש</option>
             </select>
           </div>
-        </div>
-        <div class="field">
-          <label for="preferredTime">זמן מועדף לשיעור</label>
-          <select id="preferredTime" name="preferredTime">
-            <option>בקרים</option>
-            <option>אחר הצהריים</option>
-            <option>ערבים</option>
-            <option>סופי שבוע</option>
-            <option>גמיש</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">משהו שכדאי שנדע?</label>
-          <textarea id="message" name="message" placeholder="ניסיון קודם, אילוצי זמנים, שאלות..."></textarea>
-        </div>
+          <div class="field">
+            <label for="message">משהו שכדאי שנדע?</label>
+            <textarea id="message" name="message" placeholder="ניסיון קודם, אילוצי זמנים, שאלות..."></textarea>
+          </div>
 
-        <!-- Honeypot: real visitors never see or fill this. Bots that auto-fill every field do. -->
-        <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-          <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
+          <!-- Honeypot: real visitors never see or fill this. Bots that auto-fill every field do. -->
+          <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
-        <div class="submit-row">
-          <button type="submit" id="submit-btn" class="btn btn-solid">קבעו את שיעור הניסיון שלי</button>
-        </div>
-        <div id="form-msg" class="form-msg"></div>
-        <p class="form-note">מעדיפים לשלוח מייל? כתבו לנו ישירות ל־<a href="mailto:studio@example.com">[אימייל הסטודיו]</a>.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="barre"></div>
-    <div class="footer-top" style="margin-top:34px;">
-      <a href="#top" class="logo">סטודיו <span>קצב</span></a>
-      <div class="footer-links">
-        <a href="#">אינסטגרם</a>
-        <a href="#">פייסבוק</a>
-        <a href="#visit">יצירת קשר</a>
+          <div class="submit-row">
+            <button type="submit" id="submit-btn" class="btn btn-solid">קבעו את שיעור הניסיון שלי</button>
+          </div>
+          <div id="form-msg" class="form-msg"></div>
+          <p class="form-note">מעדיפים לשלוח מייל? כתבו לנו ישירות ל־<a href="mailto:sergey.steblin@gmail.com">[אימייל
+              הסטודיו]</a>.</p>
+        </form>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 סטודיו קצב.</span>
-      <button class="admin-toggle" id="admin-open">בעלי הסטודיו? צפו בפניות</button>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="barre"></div>
+      <div class="footer-top" style="margin-top:34px;">
+        <a href="#top" class="logo">סטודיו <span>קצב</span></a>
+        <div class="footer-links">
+          <a href="#">אינסטגרם</a>
+          <a href="#">פייסבוק</a>
+          <a href="#visit">יצירת קשר</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 סטודיו קצב.</span>
+        <button class="admin-toggle" id="admin-open">בעלי הסטודיו? צפו בפניות</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>פניות לשיעור ניסיון</h3>
+      <p class="sub">תצוגת דמו — קוראת ישירות מהאחסון של הארטיפקט הזה. עובד רק כשהעמוד הזה פתוח בקלוד.</p>
+      <div id="modal-body">טוען…</div>
+      <div class="modal-actions">
+        <button class="modal-clear" id="modal-clear">נקו נתוני דמו</button>
+        <button class="modal-close" id="modal-close">סגירה</button>
+      </div>
     </div>
   </div>
-</footer>
 
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal">
-    <h3>פניות לשיעור ניסיון</h3>
-    <p class="sub">תצוגת דמו — קוראת ישירות מהאחסון של הארטיפקט הזה. עובד רק כשהעמוד הזה פתוח בקלוד.</p>
-    <div id="modal-body">טוען…</div>
-    <div class="modal-actions">
-      <button class="modal-clear" id="modal-clear">נקו נתוני דמו</button>
-      <button class="modal-close" id="modal-close">סגירה</button>
-    </div>
-  </div>
-</div>
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
 
-<script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
 
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('nav-links');
-  hamburger.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    hamburger.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }));
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.dot');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let slideIndex = 0;
+    let slideTimer;
 
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.dot');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let slideIndex = 0;
-  let slideTimer;
+    function goToSlide(i) {
+      slides[slideIndex].classList.remove('active');
+      dots[slideIndex].classList.remove('active');
+      slideIndex = i;
+      slides[slideIndex].classList.add('active');
+      dots[slideIndex].classList.add('active');
+    }
+    function nextSlide() { goToSlide((slideIndex + 1) % slides.length); }
 
-  function goToSlide(i) {
-    slides[slideIndex].classList.remove('active');
-    dots[slideIndex].classList.remove('active');
-    slideIndex = i;
-    slides[slideIndex].classList.add('active');
-    dots[slideIndex].classList.add('active');
-  }
-  function nextSlide() { goToSlide((slideIndex + 1) % slides.length); }
+    dots.forEach(dot => dot.addEventListener('click', () => {
+      goToSlide(parseInt(dot.dataset.i, 10));
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = setInterval(nextSlide, 6000); }
+    }));
 
-  dots.forEach(dot => dot.addEventListener('click', () => {
-    goToSlide(parseInt(dot.dataset.i, 10));
-    if (slideTimer) { clearInterval(slideTimer); slideTimer = setInterval(nextSlide, 6000); }
-  }));
+    if (!reduceMotion) { slideTimer = setInterval(nextSlide, 6000); }
 
-  if (!reduceMotion) { slideTimer = setInterval(nextSlide, 6000); }
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
 
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+    const form = document.getElementById('inquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formMsg = document.getElementById('form-msg');
 
-  const form = document.getElementById('inquiry-form');
-  const submitBtn = document.getElementById('submit-btn');
-  const formMsg = document.getElementById('form-msg');
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6z7SlsmsCKwC0JRHQ00MZLmyHXIlpJ-9wn_P5XB_9OP0Bfo7iY23wWjuWLrcV6oQj/exec';
 
-  const APPS_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
-
-  function showMsg(text, type) {
-    formMsg.textContent = text;
-    formMsg.className = 'form-msg show ' + type;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if (form.website.value.trim() !== '') {
-      showMsg('קיבלנו את הפרטים — ניצור קשר תוך יום כדי לתאם את שיעור הניסיון.', 'ok');
-      form.reset();
-      return;
+    function showMsg(text, type) {
+      formMsg.textContent = text;
+      formMsg.className = 'form-msg show ' + type;
     }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'שולחים…';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-    const data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      classInterest: form.classInterest.value,
-      preferredTime: form.preferredTime.value,
-      message: form.message.value.trim(),
-      website: form.website.value.trim(),
-      submittedAt: new Date().toISOString()
-    };
-
-    let saved = await saveToClaudeStorage(data);
-    if (!saved) saved = await saveToAppsScript(data);
-
-    if (saved) {
-      showMsg('קיבלנו את הפרטים — ניצור קשר תוך יום כדי לתאם את שיעור הניסיון.', 'ok');
-      form.reset();
-    } else {
-      sendByEmail(data);
-      showMsg('פותחים את תוכנת האימייל כדי לשלוח את הפנייה ישירות — עדיין אין חיבור למערכת בפריסה הזו.', 'err');
-    }
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'קבעו את שיעור הניסיון שלי';
-  });
-
-  async function saveToClaudeStorage(data) {
-    try {
-      if (!window.storage) return false;
-      const key = 'inquiry:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      const result = await window.storage.set(key, JSON.stringify(data), true);
-      return !!result;
-    } catch (err) { return false; }
-  }
-
-  async function saveToAppsScript(data) {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) return false;
-    try {
-      const fd = new FormData();
-      Object.entries(data).forEach(([k, v]) => fd.append(k, v));
-      await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd });
-      return true;
-    } catch (err) { return false; }
-  }
-
-  function sendByEmail(data) {
-    const subject = encodeURIComponent('פנייה לשיעור ניסיון — ' + data.name);
-    const body = encodeURIComponent(
-      'שם: ' + data.name + '\n' +
-      'אימייל: ' + data.email + '\n' +
-      'טלפון: ' + data.phone + '\n' +
-      'חוג: ' + data.classInterest + '\n' +
-      'זמן מועדף: ' + data.preferredTime + '\n' +
-      'הודעה: ' + data.message
-    );
-    window.location.href = 'mailto:studio@example.com?subject=' + subject + '&body=' + body;
-  }
-
-  const overlay = document.getElementById('modal-overlay');
-  const modalBody = document.getElementById('modal-body');
-
-  document.getElementById('admin-open').addEventListener('click', async () => {
-    overlay.classList.add('show');
-    modalBody.textContent = 'טוען…';
-    try {
-      if (!window.storage) throw new Error('no-storage');
-      const list = await window.storage.list('inquiry:', true);
-      if (!list || !list.keys || list.keys.length === 0) {
-        modalBody.textContent = 'אין פניות עדיין.';
+      if (form.website.value.trim() !== '') {
+        showMsg('קיבלנו את הפרטים — ניצור קשר תוך יום כדי לתאם את שיעור הניסיון.', 'ok');
+        form.reset();
         return;
       }
-      const entries = [];
-      for (const k of list.keys) {
-        try {
-          const res = await window.storage.get(k, true);
-          if (res) entries.push(JSON.parse(res.value));
-        } catch (e) {}
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'שולחים…';
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        classInterest: form.classInterest.value,
+        preferredTime: form.preferredTime.value,
+        message: form.message.value.trim(),
+        website: form.website.value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      let saved = await saveToClaudeStorage(data);
+      if (!saved) saved = await saveToAppsScript(data);
+
+      if (saved) {
+        showMsg('קיבלנו את הפרטים — ניצור קשר תוך יום כדי לתאם את שיעור הניסיון.', 'ok');
+        form.reset();
+      } else {
+        sendByEmail(data);
+        showMsg('פותחים את תוכנת האימייל כדי לשלוח את הפנייה ישירות — עדיין אין חיבור למערכת בפריסה הזו.', 'err');
       }
-      entries.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
 
-      let html = '<table><thead><tr><th>שם</th><th>פרטי קשר</th><th>חוג</th><th>זמן מועדף</th><th>הערה</th><th>נשלח</th></tr></thead><tbody>';
-      entries.forEach(en => {
-        html += '<tr>' +
-          '<td>' + escapeHtml(en.name) + '</td>' +
-          '<td>' + escapeHtml(en.email) + (en.phone ? '<br>' + escapeHtml(en.phone) : '') + '</td>' +
-          '<td>' + escapeHtml(en.classInterest) + '</td>' +
-          '<td>' + escapeHtml(en.preferredTime) + '</td>' +
-          '<td>' + escapeHtml(en.message || '—') + '</td>' +
-          '<td>' + new Date(en.submittedAt).toLocaleString('he-IL') + '</td>' +
-          '</tr>';
-      });
-      html += '</tbody></table>';
-      modalBody.innerHTML = html;
-    } catch (err) {
-      modalBody.textContent = 'האחסון לא זמין בהקשר הזה.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'קבעו את שיעור הניסיון שלי';
+    });
+
+    async function saveToClaudeStorage(data) {
+      try {
+        if (!window.storage) return false;
+        const key = 'inquiry:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        const result = await window.storage.set(key, JSON.stringify(data), true);
+        return !!result;
+      } catch (err) { return false; }
     }
-  });
 
-  document.getElementById('modal-clear').addEventListener('click', async () => {
-    if (!window.storage) return;
-    if (!confirm('למחוק את כל פניות הדמו? אי אפשר לבטל פעולה זו.')) return;
-    const list = await window.storage.list('inquiry:', true);
-    if (list && list.keys) {
-      for (const k of list.keys) { try { await window.storage.delete(k, true); } catch (e) {} }
+    async function saveToAppsScript(data) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) return false;
+      try {
+        const fd = new FormData();
+        Object.entries(data).forEach(([k, v]) => fd.append(k, v));
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: fd });
+        return true;
+      } catch (err) { return false; }
     }
-    document.getElementById('admin-open').click();
-  });
 
-  document.getElementById('modal-close').addEventListener('click', () => overlay.classList.remove('show'));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+    function sendByEmail(data) {
+      const subject = encodeURIComponent('פנייה לשיעור ניסיון — ' + data.name);
+      const body = encodeURIComponent(
+        'שם: ' + data.name + '\n' +
+        'אימייל: ' + data.email + '\n' +
+        'טלפון: ' + data.phone + '\n' +
+        'חוג: ' + data.classInterest + '\n' +
+        'זמן מועדף: ' + data.preferredTime + '\n' +
+        'הודעה: ' + data.message
+      );
+      window.location.href = 'mailto:sergey.steblin@gmail.com?subject=' + subject + '&body=' + body;
+    }
 
-  function escapeHtml(str) {
-    const d = document.createElement('div');
-    d.textContent = str || '';
-    return d.innerHTML;
-  }
-</script>
+    const overlay = document.getElementById('modal-overlay');
+    const modalBody = document.getElementById('modal-body');
+
+    document.getElementById('admin-open').addEventListener('click', async () => {
+      overlay.classList.add('show');
+      modalBody.textContent = 'טוען…';
+      try {
+        if (!window.storage) throw new Error('no-storage');
+        const list = await window.storage.list('inquiry:', true);
+        if (!list || !list.keys || list.keys.length === 0) {
+          modalBody.textContent = 'אין פניות עדיין.';
+          return;
+        }
+        const entries = [];
+        for (const k of list.keys) {
+          try {
+            const res = await window.storage.get(k, true);
+            if (res) entries.push(JSON.parse(res.value));
+          } catch (e) { }
+        }
+        entries.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+        let html = '<table><thead><tr><th>שם</th><th>פרטי קשר</th><th>חוג</th><th>זמן מועדף</th><th>הערה</th><th>נשלח</th></tr></thead><tbody>';
+        entries.forEach(en => {
+          html += '<tr>' +
+            '<td>' + escapeHtml(en.name) + '</td>' +
+            '<td>' + escapeHtml(en.email) + (en.phone ? '<br>' + escapeHtml(en.phone) : '') + '</td>' +
+            '<td>' + escapeHtml(en.classInterest) + '</td>' +
+            '<td>' + escapeHtml(en.preferredTime) + '</td>' +
+            '<td>' + escapeHtml(en.message || '—') + '</td>' +
+            '<td>' + new Date(en.submittedAt).toLocaleString('he-IL') + '</td>' +
+            '</tr>';
+        });
+        html += '</tbody></table>';
+        modalBody.innerHTML = html;
+      } catch (err) {
+        modalBody.textContent = 'האחסון לא זמין בהקשר הזה.';
+      }
+    });
+
+    document.getElementById('modal-clear').addEventListener('click', async () => {
+      if (!window.storage) return;
+      if (!confirm('למחוק את כל פניות הדמו? אי אפשר לבטל פעולה זו.')) return;
+      const list = await window.storage.list('inquiry:', true);
+      if (list && list.keys) {
+        for (const k of list.keys) { try { await window.storage.delete(k, true); } catch (e) { } }
+      }
+      document.getElementById('admin-open').click();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => overlay.classList.remove('show'));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str || '';
+      return d.innerHTML;
+    }
+  </script>
 
 </body>
+
 </html>
